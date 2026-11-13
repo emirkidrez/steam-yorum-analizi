@@ -1,5 +1,23 @@
 [
     {
+        "id": "239497639",
+        "dil": "russian",
+        "metin": "",
+        "olumlu": true,
+        "oy": 0,
+        "oynama_dk": 228,
+        "tarih": 1793964173
+    },
+    {
+        "id": "239497337",
+        "dil": "english",
+        "metin": "gg game nostalgia",
+        "olumlu": true,
+        "oy": 0,
+        "oynama_dk": 520,
+        "tarih": 1793963806
+    },
+    {
         "id": "239493436",
         "dil": "spanish",
         "metin": "Resident Evil, Fourrrr....",
@@ -1780,23 +1798,5 @@
         "oy": 0,
         "oynama_dk": 464,
         "tarih": 1793382387
-    },
-    {
-        "id": "238937079",
-        "dil": "english",
-        "metin": "This game is a 4 course meal prepared by a five-star chef with no sense of smell and an obsession with using the largest knife possible.\nThe gameplay is intensely smooth over 20 years later, the writing is the strongest I've see this side of an 80s Leslie Nielsen movie, and honestly some of the scares are still effective even to a horror nerd such as myself. Leon is insanely likeable, Ashley never gets annoying despite my constant concern, the villains are... okay maybe not the strongest in the world but they're damn memorable for how good they were designed  and how hard some of them were.\nI'm glad I bought this from the weird man with a long coat and purple bandana, he keeps recommending me plants now though?",
-        "olumlu": true,
-        "oy": 0,
-        "oynama_dk": 1823,
-        "tarih": 1793381260
-    },
-    {
-        "id": "238934684",
-        "dil": "brazilian",
-        "metin": "top demais, um dos melhores jogos que ja joguei.",
-        "olumlu": true,
-        "oy": 0,
-        "oynama_dk": 3049,
-        "tarih": 1793379510
     }
 ]
