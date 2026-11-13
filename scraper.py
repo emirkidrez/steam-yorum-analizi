@@ -1,67 +1,97 @@
 import requests  # İnternetten veri çekmek için gereken requests kütüphanesini ekledik.
 import json  # Parametreleri JSON formatına çevirmek için json kütüphanesini ekledik.
-import time  # Steam'i yormamak için istekler arasında beklemek üzere time kütüphanesini ekledik. (Olası yasaklamalara karşı önlem olarak)
-import os # Klasör işlemleri için işletim sistemi modülünü ekledik.
+import time  # Steam'i yormamak için istekler arasında beklemek üzere time kütüphanesini ekledik.
+import os  # Klasör işlemleri için işletim sistemi modülünü ekledik.
 
-def get_steam_reviews(app_id, max_reviews=200):  # İncelemeleri çekecek ana fonksiyonun kodunu yazdık.
-    url = "https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/"  # Eski endpoint kapandığı için Steam'in yeni resmi API adresini ayarladık. Eskisinde hata veriyordu.
-    headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0'}  # İsteğin tarayıcıdan geliyormuş gibi görünmesi için kimlik bilgisini ekledik. Geçmişte alınan hatalara karşı önlem.
-    tum_incelemeler = []  # Çektiğimiz tüm incelemeleri biriktireceğimiz boş listeyi oluşturduk.
+# 1. BÖLÜM: FARKLI KATEGORİLERDEN OYUN LİSTESİ (Hocanın İstediği Çeşitlilik)
+# Hangi oyunlardan veri çekeceğimizi ve türlerini bir sözlükte (dictionary) tanımladık.
+oyunlar_listesi = {
+    "254700": {"ad": "Resident Evil 4 (2014)", "kategori": "Aksiyon/Korku"},
+    "413150": {"ad": "Stardew Valley", "kategori": "Simülasyon/Çiftçilik"},
+    "730": {"ad": "Counter-Strike 2", "kategori": "FPS/Rekabetçi"},
+    "292030": {"ad": "The Witcher 3", "kategori": "RYO/Açık Dünya"}
+}
+
+# Fonksiyonumuzu artık sadece ID değil; oyun adı ve kategori de alacak şekilde güncelledik.
+def get_steam_reviews(app_id, oyun_adi, kategori, max_reviews=200):  
+    url = "https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/"  # Steam'in yeni resmi API adresini koruduk.
+    headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0'}  # Tarayıcı taklidi yapmaya devam.
+    tum_incelemeler = []  # Bu oyun için çektiğimiz incelemeleri biriktireceğimiz boş listeyi oluşturduk.
     cursor = "*"  # İlk sayfa için başlangıç imlecini "*" olarak ayarladık.
 
-    while len(tum_incelemeler) < max_reviews:  # İstediğimiz inceleme sayısına ulaşana kadar sayfa sayfa çekmeye devam ettik.
-        girdi = {  # Yeni API parametreleri input_json içinde gönderildiği için bir sözlük hazırladık.
-            "appid": app_id,  # Hangi oyunun incelemelerini istediğimizi söyledik.
-            "filter": 1,  # 1 = en yeni incelemeler, bu sayede sonunda boş liste dönüp döngü bitiyor.
-            "languages": ["all"],  # Tüm dillerdeki incelemeleri istedik.
-            "num_per_page": 100,  # Sayfa başına izin verilen en yüksek inceleme sayısını (100) seçtik.
-            "cursor": cursor,  # Hangi sayfada kaldığımızı Steam'e bildirdik.
+    while len(tum_incelemeler) < max_reviews:  # İstediğimiz sayıya ulaşana kadar sayfa sayfa çekiyoruz.
+        girdi = {  # Yeni API parametreleri input_json içinde gönderildiği için sözlüğümüzü hazırladık.
+            "appid": app_id,  
+            "filter": 1,  # 1 = en yeni incelemeler.
+            "languages": ["all"],  
+            "num_per_page": 100,  
+            "cursor": cursor,  
         }
 
-        response = requests.get(url, params={"input_json": json.dumps(girdi)}, headers=headers, timeout=15)  # İsteği parametrelerle birlikte gönderdik, 15 saniyede cevap gelmezse vazgeçsin dedik.
+        # İsteği parametrelerle gönderdik, 15 saniye sınırını koruduk.
+        response = requests.get(url, params={"input_json": json.dumps(girdi)}, headers=headers, timeout=15)  
 
         if response.status_code != 200:  # Cevap başarılı değilse hata durumunu kontrol ettik.
-            print(f"API bağlantı hatası! Kod: {response.status_code}")  # Hatanın kodunu ekrana yazdırdık.
-            break  # Hata varsa döngüyü durdurduk.
+            print(f"{oyun_adi} için API bağlantı hatası! Kod: {response.status_code}")  
+            break  
 
-        try:  # Gelen cevabı JSON'a çevirmeyi güvenli şekilde denedik.
-            sayfa = response.json()["response"]  # Veri "response" anahtarının içinde geldiği için direkt onu aldık.
-        except (ValueError, KeyError):  # JSON gelmezse ya da yapı beklediğimizden farklıysa hatayı yakaladık.
-            print("Steam beklenen JSON yapısını göndermedi.")  # Sorunun ne olduğunu ekrana yazdırdık.
-            break  # Döngüyü durdurduk.
+        try:  # Gelen JSON'u güvenli şekilde açmayı denedik.
+            sayfa = response.json()["response"]  
+        except (ValueError, KeyError):  
+            print(f"{oyun_adi} için Steam beklenen JSON yapısını göndermedi.")  
+            break  
 
-        incelemeler = sayfa.get("reviews", [])  # Bu sayfadaki inceleme listesini aldık, yoksa boş liste verdik.
-        if not incelemeler:  # Liste boşsa artık çekecek inceleme kalmamış demektir.
-            break  # Döngüyü bitirdik.
+        incelemeler = sayfa.get("reviews", [])  # Bu sayfadaki inceleme listesini aldık.
+        if not incelemeler:  # Liste boşsa çekecek bir şey kalmamıştır, döngüyü kır.
+            break  
 
         for rv in incelemeler:  # Sayfadaki her incelemeyi tek tek dolaştık.
-            tum_incelemeler.append({  # Sadece işimize yarayan alanları seçip listeye ekledik.
-                "id": rv["recommendationid"],  # İncelemenin benzersiz kimliğini aldık.
-                "dil": rv["language"],  # İncelemenin yazıldığı dili aldık.
-                "metin": rv["review"],  # İnceleme metnini aldık.
-                "olumlu": rv["voted_up"],  # Oyuncunun oyunu önerip önermediğini (True/False) aldık.
-                "oy": rv["votes_up"],  # İncelemenin kaç kişi tarafından faydalı bulunduğunu aldık.
-                "oynama_dk": rv["author"]["playtime_at_review"],  # Yazarın inceleme anındaki oynama süresini (dakika) aldık.
-                "tarih": rv["timestamp_created"],  # İncelemenin yazılma zamanını (Unix saniyesi) aldık.
+            tum_incelemeler.append({  
+                "id": rv["recommendationid"],  
+                "oyun_adi": oyun_adi,  # YENİ EKLENDİ: Hangi oyun olduğunu veriye işledik.
+                "kategori": kategori,  # YENİ EKLENDİ: Oyunun türünü veriye işledik.
+                "dil": rv["language"],  
+                "metin": rv["review"],  
+                "olumlu": rv["voted_up"],  
+                "oy": rv["votes_up"],  
+                "oynama_dk": rv["author"]["playtime_at_review"],  
+                "tarih": rv["timestamp_created"],  
             })
 
         yeni_cursor = sayfa.get("cursor")  # Steam'in bir sonraki sayfa için verdiği imleci aldık.
-        if not yeni_cursor or yeni_cursor == cursor:  # İmleç yoksa ya da değişmediyse sayfalar bitmiş demektir.
-            break  # Döngüyü bitirdik.
-        cursor = yeni_cursor  # Bir sonraki turda kaldığımız yerden devam etmek için imleci güncelledik.
-        print(f"{len(tum_incelemeler)} inceleme çekildi...")  # İlerlemeyi görebilmek için sayıyı ekrana yazdırdık.
-        time.sleep(1)  # Steam'i yormamak ve engellenmemek için her sayfadan sonra 1 saniye bekledik.
+        if not yeni_cursor or yeni_cursor == cursor:  # İmleç bittiyse sayfalar bitmiş demektir.
+            break  
+        cursor = yeni_cursor  # Bir sonraki turda kaldığımız yerden devam etmek için güncelledik.
+        print(f"{oyun_adi} -> {len(tum_incelemeler)} inceleme çekildi...")  # İlerlemeyi ekrana yazdırdık.
+        time.sleep(1)  # Ban yememek için her sayfadan sonra 1 saniye mola verdik.
 
-    return tum_incelemeler[:max_reviews]  # İstediğimiz sayıdan fazlasını kesip listeyi geri döndürdük.
+    return tum_incelemeler[:max_reviews]  # İstediğimiz sayıdan fazlasını kesip listeyi döndürdük.
 
-veri = get_steam_reviews(254700)  # Resident Evil 4 (2014) ile veri çekmeyi başlattık.
 
-if veri:
-    # Veriyi kaydedeceğimiz ana klasörü oluşturduk.
-    os.makedirs("data", exist_ok=True) 
+# --- ANA PROGRAM BAŞLANGICI ---
+genisletilmis_veri = []  # 4 oyundan gelen tüm verileri birleştireceğimiz ana sepeti oluşturduk.
+
+print("Çoklu Kategori Veri Çekme İşlemi Başlıyor...\n" + "-"*50)
+
+# Yukarıda tanımladığımız oyunlar listesindeki her bir oyunu tek tek dolaşıyoruz.
+for app_id, bilgiler in oyunlar_listesi.items():
+    print(f"\nSıradaki Oyun: {bilgiler['ad']} ({bilgiler['kategori']})")
     
-    # Gelen veriyi sadece ekrana yazdırmak yerine doğrudan bir JSON dosyasına kalıcı olarak kaydettik.
-    with open("data/steam_reviews.json", "w", encoding="utf-8") as dosya:
-        json.dump(veri, dosya, ensure_ascii=False, indent=4)
+    # Kendi yazdığımız fonksiyonu çalıştırıp o sıradaki oyunun verilerini çektik.
+    oyun_verisi = get_steam_reviews(app_id, bilgiler["ad"], bilgiler["kategori"])
+    
+    # Çekilen bu veriyi ana sepetimizin içine kattık (extend metodu listeleri birbirine katar).
+    genisletilmis_veri.extend(oyun_verisi)
+
+if genisletilmis_veri: # Eğer sepetimizde veri varsa kaydetme aşamasına geçiyoruz.
+    os.makedirs("data", exist_ok=True)  # Klasör yoksa oluşturduk.
+    
+    # YENİ DOSYA ADI: Eskisiyle karışmasın diye adını "steam_reviews_genis.json" yaptık.
+    dosya_yolu = "data/steam_reviews_genis.json"
+    
+    # Veriyi Türkçe karakterleri bozmadan JSON olarak kalıcı şekilde kaydettik.
+    with open(dosya_yolu, "w", encoding="utf-8") as dosya:
+        json.dump(genisletilmis_veri, dosya, ensure_ascii=False, indent=4)
         
-    print(f"\nHarika! Toplam {len(veri)} inceleme başarıyla 'data/steam_reviews.json' olarak kaydedildi.")
+    print("\n" + "-"*50)
+    print(f"Görev Başarılı! 4 farklı kategoriden toplam {len(genisletilmis_veri)} inceleme '{dosya_yolu}' dosyasına kaydedildi.")

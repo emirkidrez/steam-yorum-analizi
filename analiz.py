@@ -1,49 +1,50 @@
-import pandas as pd #Tablo düzenlemeleri için pandas
-import matplotlib.pyplot as plt #Grafik ve çizimler için.
-import os #Klasörleme işlemleri için gerekli kütüphane. 
-        # Kütüphaneleri kısaltmayla birlikte aktardık.
+import pandas as pd  # Verileri tablo haline getirmek için pandas kütüphanesini ekledik.
+import matplotlib.pyplot as plt  # Grafik çizdirmek için matplotlib kütüphanesini ekledik.
+import os  # Klasör işlemleri için os modülünü ekledik.
 
-# Görsellerin kaydedileceği klasörü kontrol etmek. (Klasör yoksa oluşturacak, varsa hata vermemesini de söyledik)
+# Görselin kaydedileceği klasörü güvenceye alıyoruz.
 os.makedirs("data/grafikler", exist_ok=True)
 
-print("1. DATAFRAME OLUŞTURULUYOR...\n" + "-"*30) # 30 kez - yazacak, (düzenli bir çıktı görüntüsü için)
-# Kaydettiğimiz JSON dosyasını okuyup, doğrudan Pandas DataFrame'e (görsel tabloya) çeviriyoruz
-df = pd.read_json("data/steam_reviews.json")
+print("1. GENGİŞLETİLMİŞ DATAFRAME OLUŞTURULUYOR...\n" + "-"*40)
 
-# Verinin ilk 5 satırını (default değer olarak hep 5 satır verir) ekrana yazdıralım (Tablonun nasıl göründüğüne bakıyoruz)
-print(df.head())
+# DİKKAT: Artık eski tekli dosyayı değil, 4 farklı oyundan çektiğimiz GENİŞLETİLMİŞ JSON dosyasını okuyoruz!
+df = pd.read_json("data/steam_reviews_genis.json")
 
-print("\n2. EDA: VERİ SETİ BİLGİLERİ (INFO)\n" + "-"*30)
-# Kaç satır/sütun var, veri tipleri (sayısal, metin vb.) neler onlara bakıyoruz
-df.info()
+# Tablonun ilk 5 satırını ekrana yazdırarak yeni eklenen 'oyun_adi' ve 'kategori' sütunlarını kontrol ediyoruz.
+print(df.head()) # değer girilmezse default olark 5 çeker.
 
-print("\n3. EDA: EKSİK VERİ KONTROLÜ (NULL CHECK)\n" + "-"*30)
-# Hangi sütunda kaç tane boş (eksik) veri var kontrol ediyoruz
-print(df.isnull().sum())
+print("\n2. EDA: VERİ SETİ BİLGİLERİ (INFO)\n" + "-"*40)
+df.info() # Toplam satır sayısının artık 800 olduğunu buradan göreceğiz.
 
-print("\n4. EDA: İSTATİSTİKSEL ÖZET\n" + "-"*30)
-# Sadece sayısal verilerin (oynama süresi, oylar) ortalama ve maksimum değerlerini görüyoruz
+print("\n3. EDA: EKSİK VERİ KONTROLÜ (NULL CHECK)\n" + "-"*40)
+print(df.isnull().sum()) # Boş veri var mı kontrolü.
+
+print("\n4. EDA: İSTATİSTİKSEL ÖZET\n" + "-"*40)
 print(df.describe())
 
-print("\n5. EDA: OLUMLU/OLUMSUZ DAĞILIMI\n" + "-"*30)
-# 'olumlu' isimli sütundaki True ve False sayısını saydırıyoruz. (Otomatik olarak çoktan aza doğru dizer)
+print("\n5. EDA: KATEGORİLERE GÖRE YORUM DAĞILIMI\n" + "-"*40)
+# Hangi kategoriden kaçar tane yorum çekilmiş ekrana yazdırıyoruz.
+kategori_sayilari = df['kategori'].value_counts()
+print(kategori_sayilari)
+
+print("\n6. EDA: GENEL DUYGU DAĞILIMI\n" + "-"*40)
 olumlu_sayilari = df['olumlu'].value_counts()
 print(olumlu_sayilari)
 
-# EDA GÖRSELLEŞTİRME: Olumlu/Olumsuz yorumların Bar Grafiğini çizdirelim
-plt.figure(figsize=(8, 5)) # Grafiğin ekranda pencere olarak açılıyor. Pencere boyutunu (en 8, boy 5 olarak) ayarlıyoruz.
-# BİLGİ: Sayım sonucunda True daha fazla çıkıp 1. sıraya yerleştiği için, bilgisayar 
-# aşağıdaki listedeki 1. rengi (Yeşil) True'ya, 2. rengi (Kırmızı) False'a otomatik atar.
-olumlu_sayilari.plot(kind='bar', color=['#2ca02c', '#d62728']) # Yeşil ve Kırmızı renkler tabloda kullanılacak.
-plt.title('Resident Evil 4 (2014) - İnceleme Duygu Dağılımı') #Grafiğin üzerindeki ana başlık.
-plt.xlabel('İnceleme Olumlu mu?') # Grafiğin alt tarafındaki "alt başlık"
-plt.ylabel('Yorum Sayısı') # Sol taraftaki dikey başlık
-plt.xticks([0, 1], ['Olumlu (True)', 'Olumsuz (False)'], rotation=0) # Göstergelerin isimlerini Olumlu, Olumsuz olarak belirledik.
+# --- GRAFİK ÇİZDİRME AŞAMASI ---
+plt.figure(figsize=(9, 5)) # Grafik penceresi boyutu.
 
-# Grafiği raporuna ekleyebilmen için klasöre kaydediyoruz
-grafik_yolu = 'data/grafikler/olumlu_olumsuz_dagilimi.png'
+# BİLGİ: True (Olumlu) sayısı fazla olduğu için 1. sıraya yeşil, False'a kırmızı atanır.
+olumlu_sayilari.plot(kind='bar', color=['#2ca02c', '#d62728']) 
+
+plt.title('4 Farklı Kategoriden Steam İncelemeleri - Duygu Dağılımı')
+plt.xlabel('İnceleme Durumu (Olumlu mu?)')
+plt.ylabel('Toplam Yorum Sayısı')
+plt.xticks([0, 1], ['Olumlu (True)', 'Olumsuz (False)'], rotation=0)
+
+# Yeni grafik dosyamızın adı
+grafik_yolu = 'data/grafikler/coklu_kategori_dagilim.png'
 plt.savefig(grafik_yolu)
 print(f"\nGrafik başarıyla kaydedildi: {grafik_yolu}")
 
-# Grafiği ekranda göster
-plt.show()
+plt.show() # Grafiği ekranda göster
