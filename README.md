@@ -1,8 +1,8 @@
-#  Steam İnceleme ve Duygu Analiz Paneli
+# Steam İnceleme ve Duygu Analiz Paneli
 
-Steam mağazasındaki oyunlara ait gerçek oyuncu incelemelerini canlı olarak çeken, istatistiksel olarak görselleştiren ve **Gemini 3.5 Flash Lite** yapay zeka modeli ile bağlamsal analizini çıkaran etkileşimli veri analizi ve yapay zeka uygulamasının ilk çalışan versiyonudur.
+Steam mağazasındaki oyunlara ait gerçek oyuncu incelemelerini canlı olarak çeken, istatistiksel olarak görselleştiren ve **Gemini 3.5 Flash Lite** yapay zeka modeli ile bağlamsal analizini çıkaran etkileşimli veri analizi ve yapay zeka uygulamasıdır.
 
-🔗 **Canlı Uygulama:** [steam-data-analysis1.streamlit.app](https://steam-data-analysis1.streamlit.app/)
+🔗 **Uygulamanın çalışan ilk sürümü:** [steam-data-analysis1.streamlit.app](https://steam-data-analysis1.streamlit.app/)
 
 ---
 
@@ -35,3 +35,26 @@ steam-yorum-analizi/
 ├── requirements.txt    # Bulut ve yerel ortam bağımlılıkları
 └── .streamlit/
     └── config.toml     # Karanlık tema yapılandırması
+```
+
+---
+
+## 🚀 Yerel Ortamda Çalıştırma
+
+1. Depoyu bilgisayarınıza klonlayın:
+   ```bash
+   git clone [https://github.com/emirkidrez/steam-yorum-analizi.git](https://github.com/emirkidrez/steam-yorum-analizi.git)
+   cd steam-yorum-analizi
+   ```
+2. Gerekli kütüphaneleri yükleyin:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Proje ana dizininde `.streamlit/secrets.toml` dosyası oluşturup Gemini API anahtarınızı ekleyin:
+   ```toml
+   GEMINI_API_KEY = "API_ANAHTARINIZ"
+   ```
+4. Uygulamayı başlatın:
+   ```bash
+   streamlit run app.py
+   ```
