@@ -39,3 +39,23 @@ steam-yorum-analizi/
 ├── requirements.txt    # Bulut ve yerel ortam bağımlılıkları
 └── .streamlit/
     └── config.toml     # Karanlık tema yapılandırması
+
+## 🚀 Yerel Ortamda Çalıştırma
+
+1. Depoyu bilgisayarınıza klonlayın:
+   ```bash
+   git clone [https://github.com/emirkidrez/steam-yorum-analizi.git](https://github.com/emirkidrez/steam-yorum-analizi.git)
+   cd steam-yorum-analizi
+   ```
+2. Gerekli kütüphaneleri yükleyin:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Proje ana dizininde `.streamlit/secrets.toml` dosyası oluşturup Gemini API anahtarınızı ekleyin:
+   ```toml
+   GEMINI_API_KEY = "API_ANAHTARINIZ"
+   ```
+4. Uygulamayı başlatın:
+   ```bash
+   streamlit run app.py
+   ```
