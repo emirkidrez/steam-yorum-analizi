@@ -39,7 +39,7 @@ steam-yorum-analizi/
 ├── requirements.txt    # Bulut ve yerel ortam bağımlılıkları
 └── .streamlit/
     └── config.toml     # Karanlık tema yapılandırması
-
+```
 ## 🚀 Yerel Ortamda Çalıştırma
 
 1. Depoyu bilgisayarınıza klonlayın:
