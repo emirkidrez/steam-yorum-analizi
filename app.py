@@ -192,7 +192,7 @@ def oyun_detay_ve_gorsel_getir(app_id):  # Steam mağaza bilgilerini, geliştiri
 
     return {"ad": oyun_adi, "gelistirici": gelistirici, "turler": turler, "hero": hero_url, "logo": logo_url, "header": header_img}  # Tüm görsel ve metinleri döndürür
 
-def canli_veri_cek(app_id, max_reviews, mod="guncel"):  # Steam inceleme API'sinden canlı yorum çeker (Doğal, Dengeli ve Acımasız mod destekli)
+def canli_veri_cek(app_id, max_reviews, mod="guncel"):  # Steam inceleme API'sinden canlı yorum çeker (Doğal, Dengeli ve Hızlı Acımasız mod destekli)
     url = "https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/"  # Steam resmi inceleme servisi adresi
     headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0'}  # Tarayıcı kimlik başlığı bilgisi
     genel_ozet = {}  # Steam genel mağaza puanı özeti
@@ -227,10 +227,11 @@ def canli_veri_cek(app_id, max_reviews, mod="guncel"):  # Steam inceleme API'sin
             time.sleep(0.05)  # Steam API limitine takılmamak için kısa bekler
         return tum_incelemeler[:max_reviews], genel_ozet  # İstenen sayıda doğal yorum döndürür
 
-    elif mod == "acimasiz":  # Acımasız (Sadece Olumsuz) modu seçildiyse yalnızca eleştirileri toplar
+    elif mod == "acimasiz":  # Acımasız (Sadece Olumsuz) modu: review_type=2 ile doğrudan Steam sunucusundan saf olumsuz yorumları hızlı çeker
         olumsuzlar = []  # Sadece olumsuz yorumların toplanacağı havuz
-        while len(olumsuzlar) < max_reviews:  # Hedef olumsuz yorum sayısına ulaşana kadar döner
-            girdi = {"appid": int(app_id), "filter": 1, "review_type": "negative", "languages": ["all"], "num_per_page": 100, "cursor": cursor}  # Doğrudan olumsuz yorumları isteyen parametre
+        taranan_sayfa = 0  # Az yorumlu oyunlarda gereksiz beklemeyi önleyen sayfa sayacı
+        while len(olumsuzlar) < max_reviews and taranan_sayfa < 12:  # Hedef olumsuz yorum sayısına ulaşana kadar döner
+            girdi = {"appid": int(app_id), "filter": 1, "review_type": 2, "languages": ["all"], "num_per_page": 100, "cursor": cursor}  # review_type=2 Steam API'de doğrudan yalnızca olumsuz incelemeleri döndürür
             response = requests.get(url, params={"input_json": json.dumps(girdi)}, headers=headers, timeout=10)  # Steam sunucusuna istek gönderir
             if response.status_code != 200:  # Sunucu hata döndürdüyse
                 break  # Döngüyü durdurur
@@ -255,6 +256,7 @@ def canli_veri_cek(app_id, max_reviews, mod="guncel"):  # Steam inceleme API'sin
             if not yeni_cursor or yeni_cursor == cursor:  # Yeni sayfa kalmadıysa
                 break  # Sayfalama döngüsünü bitirir
             cursor = yeni_cursor  # İmleci yeni sayfa değeriyle günceller
+            taranan_sayfa += 1  # Sayfa sayacını artırır
             time.sleep(0.05)  # Steam API limitine takılmamak için kısa bekler
         return olumsuzlar[:max_reviews], genel_ozet  # İstenen sayıda sadece olumsuz yorum döndürür
 
@@ -380,13 +382,13 @@ if st.session_state.sayfa_modu == "yukleniyor":  # Yükleme aşamasında ekranda
     temiz_id = st.session_state.secili_appid  # Seçili AppID
     aktif_mod = st.session_state.aktif_mod  # Seçili mod
     baslik_metni = st.session_state.secili_oyun_adi or f"AppID #{temiz_id}"  # Yükleme ekranında görünecek oyun adı
-    alt_not = "Yalnızca olumsuz eleştiriler toplanıyor ve kategori bazlı şikayet analizi hazırlanıyor..." if aktif_mod == "acimasiz" else "Steam verileri çekiliyor, oynanış süresi korelasyonu hesaplanıyor ve yapay zeka yorumları değerlendiriyor..."
+    alt_not = "Yalnızca olumsuz eleştiriler toplanıyor ve kategori bazlı şikayet analizi hazırlanıyor (bu işlem birkaç saniye daha uzun sürebilir)..." if aktif_mod == "acimasiz" else "Steam verileri çekiliyor, oynanış süresi korelasyonu hesaplanıyor ve yapay zeka yorumları değerlendiriyor..."
 
     st.markdown(f"""
     <div class="loading-screen"> <!-- Tam ekran sade yükleme kartı -->
         <div class="loading-spinner"></div> <!-- Dönen yükleme halkası -->
         <div style="font-size: 1.25rem; font-weight: 600; color: #f0f6fc; margin-bottom: 8px;">{baslik_metni} analiz ediliyor...</div> <!-- Analiz edilen oyun başlığı -->
-        <div style="font-size: 0.9rem; color: #8b949e; max-width: 460px;">{alt_not}</div> <!-- Bekleme açıklama yazısı -->
+        <div style="font-size: 0.9rem; color: #8b949e; max-width: 480px;">{alt_not}</div> <!-- Bekleme açıklama yazısı -->
     </div>
     """, unsafe_allow_html=True)  # Tam ekran yükleme kartını ekrana basar
 
