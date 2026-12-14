@@ -10,7 +10,7 @@ oyunlar_listesi = {
     "413150": {"ad": "Stardew Valley", "kategori": "Simülasyon/Çiftçilik"},
     "730": {"ad": "Counter-Strike 2", "kategori": "FPS/Rekabetçi"},
     "292030": {"ad": "The Witcher 3", "kategori": "RYO/Açık Dünya"},
-    "603850": {"ad": "Age of History II", "kategori": "Strateji"}  # YENİ EKLENDİ: 5. oyun olarak strateji kategorisi eklendi.
+    "603850": {"ad": "Age of History II", "kategori": "Strateji"}  # YENİ EKLENDİ: Farklı kategorilerden oyunlar
 }
 
 # Fonksiyonumuzu oyun ID'si, adı ve kategorisini alacak şekilde ayarladık.
@@ -90,5 +90,6 @@ if genisletilmis_veri:
     with open(dosya_yolu, "w", encoding="utf-8") as dosya:
         json.dump(genisletilmis_veri, dosya, ensure_ascii=False, indent=4)
         
-    print("\n" + "-"*50)
+    print("\n" + "-"*50) # 50 tane - yazacak (okunabilirliği kolaylaştırması için)
     print(f"Görev Başarılı! 5 farklı kategoriden toplam {len(genisletilmis_veri)} inceleme '{dosya_yolu}' dosyasına kaydedildi.")
+    # VERİ ÇEKME KODU (5 FARKLI KATEGORİDEN OYUNLARIN VERİLERİNİ ÇEKER)

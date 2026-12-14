@@ -7,7 +7,7 @@ os.makedirs("data/grafikler", exist_ok=True)
 
 print("1. 5 KATEGORİLİ GENİŞLETİLMİŞ DATAFRAME OLUŞTURULUYOR...\n" + "-"*40)
 
-# 5 farklı oyundan (1000 adet) çektiğimiz güncel genişletilmiş JSON dosyasını okuyup tabloya çeviriyoruz.
+# 5 farklı oyundan (toplam 1000 adet) çektiğimiz güncel genişletilmiş JSON dosyasını okuyup tabloya çeviriyoruz.
 df = pd.read_json("data/steam_reviews_genis.json")
 
 # Tablonun içine doğru veri gelmiş mi diye bakmak için ilk 5 satırı ekrana bastırıyoruz.
@@ -48,7 +48,7 @@ plt.figure(figsize=(11, 6)) # 5 kategori sığabilsin diye grafik penceresini bi
 # BİLGİ: Artık 5 farklı oyun türünün kendi içindeki olumlu/olumsuz çubuklarını yan yana kıyaslamalı çizdiriyoruz.
 kategori_duygu_matrisi.plot(kind='bar', color=['#d62728', '#2ca02c'], ax=plt.gca())
 
-plt.title('5 Farklı Oyun Kategorisine Göre Duygu Dağılımı (Strateji Dahil)')  # Grafik başlığı
+plt.title('5 Farklı Oyun Kategorisine Göre Duygu Dağılımı')  # Grafik başlığı
 plt.xlabel('Oyun Kategorileri')  # Yatay eksen başlığı
 plt.ylabel('Yorum Sayısı')  # Dikey eksen başlığı
 plt.xticks(rotation=20)  # Kategori isimleri birbirine girmesin diye hafif sağa yatırdık
@@ -60,3 +60,4 @@ plt.savefig(grafik_yolu)
 print(f"\nGrafik başarıyla kaydedildi: {grafik_yolu}")
 
 plt.show()  # Grafiği ekranda göster
+# 5 KATEGORİ KARŞILAŞTIRMA TABLOSU
