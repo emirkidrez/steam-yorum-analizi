@@ -35,8 +35,11 @@ st.markdown("""
     [data-testid="stHorizontalBlock"] > div:first-child .stButton > button:hover,
     .stButton > button[kind="secondary"]:hover { border-color: #58a6ff !important; color: #58a6ff !important; background-color: #1c2128 !important; }
 
-    [data-testid="stPopover"] > button { background-color: #161b22 !important; color: #8b949e !important; border: 1px solid #30363d !important; border-radius: 6px !important; height: 42px !important; padding: 0 10px !important; font-weight: 600 !important; } /* Soru işareti bilgi butonu */
-    [data-testid="stPopover"] > button:hover { border-color: #58a6ff !important; color: #58a6ff !important; } /* Soru işareti butonu vurgu rengi */
+    /* Bilgi butonu (Popover) taşma önleyici ve ferah tasarım */
+    [data-testid="stPopover"] > button { background-color: #161b22 !important; color: #8b949e !important; border: 1px solid #30363d !important; border-radius: 6px !important; height: 42px !important; width: 100% !important; padding: 0 8px !important; font-size: 0.85rem !important; font-weight: 600 !important; display: flex !important; align-items: center !important; justify-content: center !important; gap: 4px !important; }
+    [data-testid="stPopover"] > button:hover { border-color: #58a6ff !important; color: #58a6ff !important; }
+    [data-testid="stPopover"] > button svg { width: 14px !important; height: 14px !important; flex-shrink: 0 !important; }
+
     .steam-search-row { display: flex; align-items: center; gap: 14px; background-color: #161b22; border: 1px solid #21262d; border-radius: 6px; padding: 8px 12px; margin-bottom: 6px; height: 62px; box-sizing: border-box; } /* Steam tarzı kapaklı arama satırı */
     .steam-search-thumb { width: 120px; height: 45px; object-fit: cover; border-radius: 4px; border: 1px solid #30363d; flex-shrink: 0; } /* Arama satırı küçük kapak görseli */
     .steam-search-info { flex-grow: 1; overflow: hidden; } /* Arama satırı metin kapsayıcısı */
@@ -61,8 +64,10 @@ st.markdown("""
     .meta-sub { font-size: 0.82rem; color: #8b949e; margin: 0; } /* Geliştirici ve AppID alt bilgisi */
     .meta-link { color: #58a6ff !important; text-decoration: none; font-size: 0.85rem; font-weight: 500; padding: 6px 12px; border: 1px solid #30363d; border-radius: 6px; background-color: #0d1117; } /* Steam mağaza sayfası link butonu */
     .ai-box { background-color: #161b22; border: 1px solid #30363d; border-left: 3px solid #58a6ff; border-radius: 8px; padding: 22px; margin-top: 1rem; margin-bottom: 1.5rem; } /* Yapay zeka analiz sonuç kutusu */
+    .ai-box-acimasiz { background-color: #161b22; border: 1px solid #30363d; border-left: 3px solid #f85149; border-radius: 8px; padding: 22px; margin-top: 1rem; margin-bottom: 1.5rem; } /* Acımasız mod kırmızı vurgulu analiz kutusu */
     .ai-box-title { font-size: 1.1rem; font-weight: 600; color: #f0f6fc; margin-bottom: 14px; border-bottom: 1px solid #21262d; padding-bottom: 8px; } /* Yapay zeka kutusu ana başlığı */
     .ai-section-label { font-size: 0.85rem; font-weight: 600; color: #58a6ff; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 12px; margin-bottom: 4px; } /* Yapay zeka alt kategori başlığı */
+    .ai-section-label-red { font-size: 0.85rem; font-weight: 600; color: #f85149; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 12px; margin-bottom: 4px; } /* Acımasız mod alt başlık rengi */
     .ai-section-text { font-size: 0.93rem; color: #c9d1d9; line-height: 1.55; margin-bottom: 8px; } /* Yapay zeka analiz açıklama metni */
     .loading-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 62vh; background-color: #161b22; border: 1px solid #21262d; border-radius: 12px; padding: 48px 24px; text-align: center; margin-top: 1.5rem; } /* Tam ekran sade yükleme kartı */
     .loading-spinner { width: 42px; height: 42px; border: 3px solid #30363d; border-top-color: #f0f6fc; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 18px; } /* Dönen yükleme halkası */
@@ -173,7 +178,6 @@ def oyun_detay_ve_gorsel_getir(app_id):  # Steam mağaza bilgilerini, geliştiri
                 turler = gelen_turler  # Güncel türleri atar
             header_img = data.get("header_image", header_img)  # Güncel mağaza kapak görselini alır
     except Exception:  # Yerel ağ store.steampowered.com'u engellerse yedek yönteme geçer
-        # 2. Yöntem (Yedek): Steam Community oyun merkezinden geliştirici bilgisini çekmeyi dener
         try:  # Community sayfasını dener
             comm_hub = f"https://steamcommunity.com/app/{app_id}"  # Oyun topluluk sayfası adresi
             html_metin = requests.get(comm_hub, headers=headers, timeout=4).text  # Sayfa metnini çeker
@@ -188,13 +192,13 @@ def oyun_detay_ve_gorsel_getir(app_id):  # Steam mağaza bilgilerini, geliştiri
 
     return {"ad": oyun_adi, "gelistirici": gelistirici, "turler": turler, "hero": hero_url, "logo": logo_url, "header": header_img}  # Tüm görsel ve metinleri döndürür
 
-def canli_veri_cek(app_id, max_reviews, mod="guncel"):  # Steam inceleme API'sinden canlı yorum çeker
+def canli_veri_cek(app_id, max_reviews, mod="guncel"):  # Steam inceleme API'sinden canlı yorum çeker (Doğal, Dengeli ve Acımasız mod destekli)
     url = "https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/"  # Steam resmi inceleme servisi adresi
     headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0'}  # Tarayıcı kimlik başlığı bilgisi
     genel_ozet = {}  # Steam genel mağaza puanı özeti
     cursor = "*"  # İlk sayfa için başlangıç imleci
 
-    if mod == "guncel":  # Doğal akış modu seçildiyse
+    if mod == "guncel":  # Doğal akış modu seçildiyse (hiç bozulmadan aynen çalışır)
         tum_incelemeler = []  # Çekilen yorumların toplanacağı liste
         while len(tum_incelemeler) < max_reviews:  # Hedef yorum sayısına ulaşana kadar döner
             girdi = {"appid": int(app_id), "filter": 1, "languages": ["all"], "num_per_page": 100, "cursor": cursor}  # API sorgu parametreleri
@@ -222,6 +226,37 @@ def canli_veri_cek(app_id, max_reviews, mod="guncel"):  # Steam inceleme API'sin
             cursor = yeni_cursor  # İmleci yeni sayfa değeriyle günceller
             time.sleep(0.05)  # Steam API limitine takılmamak için kısa bekler
         return tum_incelemeler[:max_reviews], genel_ozet  # İstenen sayıda doğal yorum döndürür
+
+    elif mod == "acimasiz":  # Acımasız (Sadece Olumsuz) modu seçildiyse yalnızca eleştirileri toplar
+        olumsuzlar = []  # Sadece olumsuz yorumların toplanacağı havuz
+        while len(olumsuzlar) < max_reviews:  # Hedef olumsuz yorum sayısına ulaşana kadar döner
+            girdi = {"appid": int(app_id), "filter": 1, "review_type": "negative", "languages": ["all"], "num_per_page": 100, "cursor": cursor}  # Doğrudan olumsuz yorumları isteyen parametre
+            response = requests.get(url, params={"input_json": json.dumps(girdi)}, headers=headers, timeout=10)  # Steam sunucusuna istek gönderir
+            if response.status_code != 200:  # Sunucu hata döndürdüyse
+                break  # Döngüyü durdurur
+            sayfa = response.json().get("response", {})  # Yanıt JSON içindeki response bloğunu alır
+            if not genel_ozet and "query_summary" in sayfa:  # İlk sayfadan oyunun genel özetini alır
+                genel_ozet = sayfa["query_summary"]  # Genel değerlendirme özetini kaydeder
+            incelemeler = sayfa.get("reviews", [])  # Sayfadaki inceleme kayıtlarını alır
+            if not incelemeler:  # Oyunda daha fazla olumsuz yorum kalmadıysa
+                break  # Döngüden çıkar
+            for rv in incelemeler:  # Gelen her yorumu kontrol edip ekler
+                if bool(rv.get("voted_up", False)):  # Olumlu yorum geldiyse atla
+                    continue  # Sonraki yoruma geç
+                oynama_dk = rv.get("author", {}).get("playtime_at_review", rv.get("author", {}).get("playtime_forever", 0))  # Güvenli oynama süresi okuma
+                olumsuzlar.append({  # Olumsuz yorum satırı ekler
+                    "Dil": rv.get("language", "unknown"),  # İncelemenin yazıldığı dil
+                    "Yorum Metni": rv.get("review", ""),  # Oyuncunun yazdığı eleştiri metni
+                    "Olumlu mu?": False,  # Sadece olumsuz yorum olduğu için False
+                    "Faydalı Oyu": int(rv.get("votes_up", 0)),  # Diğer oyuncuların verdiği faydalı oyu
+                    "Oynama Süresi (Saat)": round(oynama_dk / 60, 1)  # İnceleme anındaki oynama saati
+                })
+            yeni_cursor = sayfa.get("cursor")  # Sonraki sayfa imlecini alır
+            if not yeni_cursor or yeni_cursor == cursor:  # Yeni sayfa kalmadıysa
+                break  # Sayfalama döngüsünü bitirir
+            cursor = yeni_cursor  # İmleci yeni sayfa değeriyle günceller
+            time.sleep(0.05)  # Steam API limitine takılmamak için kısa bekler
+        return olumsuzlar[:max_reviews], genel_ozet  # İstenen sayıda sadece olumsuz yorum döndürür
 
     else:  # Dengeli (%50 Olumlu / %50 Olumsuz) modu seçildiyse
         hedef_yarim = max_reviews // 2  # Olumlu ve olumsuz için ayrı hedef belirler
@@ -263,30 +298,43 @@ def canli_veri_cek(app_id, max_reviews, mod="guncel"):  # Steam inceleme API'sin
 
         return olumlular + olumsuzlar, genel_ozet  # Dengelenmiş veri setini ve özeti döndürür
 
-def gemini_ile_derin_analiz(df, oyun_bilgi, genel_ozet, api_key):  # Gerçek yorumları Gemini LLM ile analiz eder
+def gemini_ile_derin_analiz(df, oyun_bilgi, genel_ozet, api_key, mod="guncel"):  # Seçilen örneklem moduna göre uyarlanmış AI inceleme analizi yapar
     if not api_key:  # Geçerli bir API anahtarı yoksa
         return None  # Analiz yapmadan boş değer döndürür
-
-    olumlu_ornekler = [y[:400] for y in df[df["Olumlu mu?"] == True].sort_values(by="Faydalı Oyu", ascending=False)["Yorum Metni"].head(15).tolist()]  # En faydalı 15 olumlu yorumu kırparak seçer
-    olumsuz_ornekler = [y[:400] for y in df[df["Olumlu mu?"] == False].sort_values(by="Faydalı Oyu", ascending=False)["Yorum Metni"].head(15).tolist()]  # En faydalı 15 olumsuz yorumu kırparak seçer
 
     toplam_yorum = len(df)  # İncelenen toplam yorum adedi
     olumlu_orani = round((df["Olumlu mu?"].sum() / toplam_yorum) * 100, 1)  # Örneklem içindeki olumlu yüzdesi
     genel_skor = genel_ozet.get("review_score_desc", "Bilinmiyor")  # Steam mağazasındaki genel değerlendirme etiketi
 
-    # Modele gerçek yorumları verip bağlamsal çıkarım isteyen sistem talimatı
-    prompt = f"""
-    Sen kıdemli bir oyun eleştirmeni ve veri analistisin. '{oyun_bilgi['ad']}' (Geliştirici: {oyun_bilgi['gelistirici']}, Tür: {', '.join(oyun_bilgi['turler'])}) oyunu için Steam incelemelerini analiz et.
-    Steam Genel Etiketi: {genel_skor} | Örneklem Olumlu Oranı: %{olumlu_orani} ({toplam_yorum} yorum)
-    Olumlu Örnekler: {json.dumps(olumlu_ornekler, ensure_ascii=False)}
-    Olumsuz Örnekler: {json.dumps(olumsuz_ornekler, ensure_ascii=False)}
-    
-    Sadece yorumlardaki somut detaylara dayanarak şu 4 anahtarlı tek bir JSON nesnesi döndür:
-    1. "genel_durum": Beğenilme oranı ve oyuncu algısı (2-3 cümle).
-    2. "begenilen_yonler": En çok övülen somut mekanikler ve detaylar (2-3 cümle).
-    3. "elestirilen_yonler": En sık şikayet edilen teknik sorunlar veya eksikler (2-3 cümle).
-    4. "kitle_ve_oneriler": Hitap ettiği oyuncu profili ve 3 spesifik benzer oyun önerisi.
-    """
+    # Seçilen moda göre yapay zekaya farklı analiz perspektifi veriyoruz
+    if mod == "acimasiz":  # Acımasız mod seçildiyse yalnızca olumsuz eleştirileri 4 kategoride analiz eder
+        olumsuz_ornekler = [y[:420] for y in df[df["Olumlu mu?"] == False].sort_values(by="Faydalı Oyu", ascending=False)["Yorum Metni"].head(25).tolist()]  # En çok faydalı oyu alan 25 olumsuz yorumu seçer
+        prompt = f"""
+        Sen acımasız ve titiz bir oyun eleştirmenisin. '{oyun_bilgi['ad']}' (Geliştirici: {oyun_bilgi['gelistirici']}, Tür: {', '.join(oyun_bilgi['turler'])}) oyunu için YALNIZCA olumsuz oyuncu yorumlarını inceliyorsun ({toplam_yorum} olumsuz inceleme).
+        Olumsuz Yorum Örnekleri: {json.dumps(olumsuz_ornekler, ensure_ascii=False)}
+
+        Övgülerden bahsetme; yalnızca oyuncuların şikayet ettiği somut sorunları şu 4 kategoriye ayırarak tek bir JSON nesnesi döndür:
+        1. "oynanis_ve_kontroller": Oynanış mekanikleri, kontroller, kamera, vuruş hissi veya yapay zeka ile ilgili eleştiriler (2-3 net cümle).
+        2. "grafik_ve_teknik": Grafikler, optimizasyon, FPS düşüşleri, çökmeler, buglar veya eski görsellik eleştirileri (2-3 net cümle).
+        3. "hikaye_ve_icerik": Hikaye anlatımı, görev tasarımı, içerik tekrarı, süre kısalığı veya atmosfer eksikleri (2-3 net cümle).
+        4. "fiyat_performans": Oyunun fiyatını hak edip etmediği, DLC/mikro ödeme politikası ve genel şikayet özeti (2-3 net cümle).
+        """
+    else:  # Doğal veya Dengeli mod seçildiyse mevcut standart 4 başlıklı analizi yapar
+        olumlu_ornekler = [y[:400] for y in df[df["Olumlu mu?"] == True].sort_values(by="Faydalı Oyu", ascending=False)["Yorum Metni"].head(15).tolist()]  # En faydalı 15 olumlu yorumu kırparak seçer
+        olumsuz_ornekler = [y[:400] for y in df[df["Olumlu mu?"] == False].sort_values(by="Faydalı Oyu", ascending=False)["Yorum Metni"].head(15).tolist()]  # En faydalı 15 olumsuz yorumu kırparak seçer
+        mod_notu = "Dengeli (%50 Olumlu / %50 Olumsuz) örneklem üzerinden değerlendir." if mod == "dengeli" else "Güncel doğal oyuncu akışı üzerinden değerlendir."
+        prompt = f"""
+        Sen kıdemli bir oyun eleştirmeni ve veri analistisin. '{oyun_bilgi['ad']}' (Geliştirici: {oyun_bilgi['gelistirici']}, Tür: {', '.join(oyun_bilgi['turler'])}) oyunu için Steam incelemelerini analiz et. {mod_notu}
+        Steam Genel Etiketi: {genel_skor} | Örneklem Olumlu Oranı: %{olumlu_orani} ({toplam_yorum} yorum)
+        Olumlu Örnekler: {json.dumps(olumlu_ornekler, ensure_ascii=False)}
+        Olumsuz Örnekler: {json.dumps(olumsuz_ornekler, ensure_ascii=False)}
+        
+        Sadece yorumlardaki somut detaylara dayanarak şu 4 anahtarlı tek bir JSON nesnesi döndür:
+        1. "genel_durum": Beğenilme oranı ve oyuncu algısı (2-3 cümle).
+        2. "begenilen_yonler": En çok övülen somut mekanikler ve detaylar (2-3 cümle).
+        3. "elestirilen_yonler": En sık şikayet edilen teknik sorunlar veya eksikler (2-3 cümle).
+        4. "kitle_ve_oneriler": Hitap ettiği oyuncu profili ve 3 spesifik benzer oyun önerisi.
+        """
 
     client = genai.Client(api_key=api_key)  # Gemini API istemcisini anahtarla başlatır
     modeller = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite"]  # Ana model yoğun olursa geçeceği yedek model listesi
@@ -316,7 +364,7 @@ def gemini_ile_derin_analiz(df, oyun_bilgi, genel_ozet, api_key):  # Gerçek yor
                     continue  # Sonraki denemeye geçer
                 return {"hata": f"Yapay zeka analizi sırasında hata oluştu: {son_hata}"}  # Diğer hataları ekrana yazdırır
 
-    return {"hata": f"Yapay zeka sunucusu şu an geçici olarak yoğun (503). Lütfen birkaç saniye sonra tekrar deneyin."}  # Son çare uyarısı döndürür
+    return {"hata": "Yapay zeka sunucusu şu an geçici olarak yoğun (503). Lütfen birkaç saniye sonra tekrar deneyin."}  # Son çare uyarısı döndürür
 
 gemini_api_key = os.environ.get("GEMINI_API_KEY", "")  # Sistem ortam değişkeninden API anahtarını okur
 try:  # Gizli kasa dosyasını okuma denemesi başlatır
@@ -330,20 +378,23 @@ except Exception:  # Gizli dosya henüz oluşturulmadıysa
 # =====================================================================
 if st.session_state.sayfa_modu == "yukleniyor":  # Yükleme aşamasında ekranda sadece bu kart çizilir
     temiz_id = st.session_state.secili_appid  # Seçili AppID
+    aktif_mod = st.session_state.aktif_mod  # Seçili mod
     baslik_metni = st.session_state.secili_oyun_adi or f"AppID #{temiz_id}"  # Yükleme ekranında görünecek oyun adı
+    alt_not = "Yalnızca olumsuz eleştiriler toplanıyor ve kategori bazlı şikayet analizi hazırlanıyor..." if aktif_mod == "acimasiz" else "Steam verileri çekiliyor, oynanış süresi korelasyonu hesaplanıyor ve yapay zeka yorumları değerlendiriyor..."
+
     st.markdown(f"""
     <div class="loading-screen"> <!-- Tam ekran sade yükleme kartı -->
         <div class="loading-spinner"></div> <!-- Dönen yükleme halkası -->
         <div style="font-size: 1.25rem; font-weight: 600; color: #f0f6fc; margin-bottom: 8px;">{baslik_metni} analiz ediliyor...</div> <!-- Analiz edilen oyun başlığı -->
-        <div style="font-size: 0.9rem; color: #8b949e; max-width: 440px;">Steam verileri çekiliyor, oynanış süresi korelasyonu hesaplanıyor ve yapay zeka yorumları değerlendiriyor...</div> <!-- Bekleme açıklama yazısı -->
+        <div style="font-size: 0.9rem; color: #8b949e; max-width: 460px;">{alt_not}</div> <!-- Bekleme açıklama yazısı -->
     </div>
     """, unsafe_allow_html=True)  # Tam ekran yükleme kartını ekrana basar
 
     oyun_bilgi = oyun_detay_ve_gorsel_getir(temiz_id)  # Oyunun adını, geliştiricisini, türünü ve görsellerini çeker
-    ham_veri, genel_ozet = canli_veri_cek(temiz_id, st.session_state.aktif_limit, st.session_state.aktif_mod)  # İnceleme verilerini ve genel özeti çeker
+    ham_veri, genel_ozet = canli_veri_cek(temiz_id, st.session_state.aktif_limit, aktif_mod)  # Seçili moda göre inceleme verilerini çeker
     df_gecici = pd.DataFrame(ham_veri) if ham_veri else pd.DataFrame()  # AI analizi için geçici tablo oluşturur
-    ai_sonuc = gemini_ile_derin_analiz(df_gecici, oyun_bilgi, genel_ozet, gemini_api_key) if not df_gecici.empty else None  # Gemini ile bağlamsal analiz üretir
-    st.session_state.onbellek_veri = {"oyun_bilgi": oyun_bilgi, "ham_veri": ham_veri, "genel_ozet": genel_ozet, "ai_sonuc": ai_sonuc}  # Tüm verileri oturum önbelleğine kaydeder
+    ai_sonuc = gemini_ile_derin_analiz(df_gecici, oyun_bilgi, genel_ozet, gemini_api_key, aktif_mod) if not df_gecici.empty else None  # Seçili moda göre Gemini analizi üretir
+    st.session_state.onbellek_veri = {"oyun_bilgi": oyun_bilgi, "ham_veri": ham_veri, "genel_ozet": genel_ozet, "ai_sonuc": ai_sonuc, "mod": aktif_mod}  # Tüm verileri oturum önbelleğine kaydeder
     st.session_state.sayfa_modu = "analiz"  # İşlem bitince sonuç ekranı moduna geçer
     st.rerun()  # Ekranı tertemiz sonuç görünümüyle yeniden çizer
 
@@ -367,8 +418,8 @@ elif st.session_state.sayfa_modu == "vitrin":  # Sayfa vitrin modundaysa arama v
     </div>
     """, unsafe_allow_html=True)  # Başlık bloğunu ekrana basar
 
-    # Tek satırlık yatay arama ve kontrol şeridi
-    cmd_col1, cmd_col2, cmd_col3, cmd_col4, cmd_col5 = st.columns([2.8, 1.5, 2.1, 0.45, 1.35])  # Kontrol çubuğunu 5 sütuna böler
+    # Tek satırlık yatay arama ve kontrol şeridi (Bilgi butonu genişletildi)
+    cmd_col1, cmd_col2, cmd_col3, cmd_col4, cmd_col5 = st.columns([2.7, 1.45, 2.25, 0.72, 1.3])  # Kontrol çubuğunu 5 sütuna böler
 
     with cmd_col1:  # 1. sütun: Oyun adı veya AppID giriş kutusu
         st.markdown('<span class="field-label">Oyun Adı veya AppID</span>', unsafe_allow_html=True)  # Kutu üstü açıklayıcı başlık
@@ -379,20 +430,26 @@ elif st.session_state.sayfa_modu == "vitrin":  # Sayfa vitrin modundaysa arama v
         yorum_limiti = st.selectbox("Veri Miktarı", options=[100, 200, 300, 500], index=1, format_func=lambda x: f"{x} İnceleme", label_visibility="collapsed")  # Çekilecek yorum sayısı açılır menüsü
         st.session_state.aktif_limit = yorum_limiti  # Seçilen yorum limitini hafızaya kaydeder
 
-    with cmd_col3:  # 3. sütun: Örneklem Modu seçimi
+    with cmd_col3:  # 3. sütun: Örneklem Modu seçimi (Acımasız mod eklendi)
         st.markdown('<span class="field-label">Örneklem Modu</span>', unsafe_allow_html=True)  # Kutu üstü örneklem modu etiketi
-        cekme_modu = st.selectbox("Örneklem Modu", options=["guncel", "dengeli"], format_func=lambda x: "Son İncelemeler (Doğal)" if x == "guncel" else "Dengeli (%50 Olumlu / %50 Olumsuz)", label_visibility="collapsed")  # Doğal veya dengeli örneklem seçici
+        mod_etiketleri = {  # Ekranda görünecek mod isimleri
+            "guncel": "Son İncelemeler (Doğal)",
+            "dengeli": "Dengeli (%50 Olumlu / %50 Olumsuz)",
+            "acimasiz": "Acımasız (Sadece Olumsuz)"
+        }
+        cekme_modu = st.selectbox("Örneklem Modu", options=["guncel", "dengeli", "acimasiz"], format_func=lambda x: mod_etiketleri[x], label_visibility="collapsed")  # 3 modlu örneklem seçici
         st.session_state.aktif_mod = cekme_modu  # Seçilen örneklem modunu hafızaya kaydeder
 
-    with cmd_col4:  # 4. sütun: Mod seçimi soru işareti rehberi
+    with cmd_col4:  # 4. sütun: Mod seçimi kullanıcı dostu bilgi butonu
         st.markdown('<span class="field-label">&nbsp;</span>', unsafe_allow_html=True)  # Hizalama için boş üst etiket
-        with st.popover("?"):  # Tıklanınca açılan küçük bilgi penceresi
+        with st.popover("Bilgi"):  # Sıkışmayan, okunaklı bilgi penceresi butonu
             st.markdown("""
-            **Örneklem Modu Nedir?**
+            **Örneklem Modları Nedir?**
             
             * **Son İncelemeler (Doğal):** Oyunun Steam'deki gerçek ve filtrelenmemiş güncel beğeni oranını yansıtır.
             * **Dengeli (%50 Olumlu / %50 Olumsuz):** Eşit sayıda olumlu ve olumsuz yorum toplar. Gizli kalmış teknik sorunları yakalamak için idealdir.
-            """)  # İki modun farkını açıklayan rehber metni
+            * **Acımasız (Sadece Olumsuz):** Yalnızca olumsuz yorumları toplayarak oyuncuların kontroller, grafikler, hikaye ve fiyat/performans gibi hangi özelliklerden daha çok şikayetçi olduğunu kategorilere ayırarak analiz eder.
+            """)  # 3 modun farkını açıklayan rehber metni
 
     with cmd_col5:  # 5. sütun: Analiz başlatma butonu
         st.markdown('<span class="field-label">&nbsp;</span>', unsafe_allow_html=True)  # Hizalama için boş üst etiket
@@ -410,7 +467,7 @@ elif st.session_state.sayfa_modu == "vitrin":  # Sayfa vitrin modundaysa arama v
                 oyun_sec(ilk_liste[0]["id"], ilk_liste[0]["ad"])  # İlk eşleşen oyunu başlatır
                 st.rerun()  # Ekranı hemen yükleme moduna geçirir
 
-    # --- CANLI ARAMA SONUÇLARI ---
+    # --- CANLI ARAMA SONUÇLARI (DOKUNULMADI - AYNEN KORUNDU) ---
     if temiz_girdi and not temiz_girdi.isdigit() and len(temiz_girdi) >= 2:  # En az 2 harf yazıldıysa canlı sonuçları gösterir
         canli_sonuclar = steam_oyun_ara(temiz_girdi)  # Steam kataloğundan eşleşen oyunları çeker
         if canli_sonuclar:  # Eşleşen oyun bulunduysa kapaklı satırları çizer
@@ -465,7 +522,7 @@ elif st.session_state.sayfa_modu == "vitrin":  # Sayfa vitrin modundaysa arama v
             """, unsafe_allow_html=True)  # Vitrin kartını HTML olarak çizer
             st.button("İncele", key=f"btn_{oyun['id']}", type="secondary", on_click=oyun_sec, args=(oyun["id"], oyun["ad"]))  # Koyu temalı hızlı analiz butonu ekler
 
-    # --- REACT INPUT TETİKLEYİCİ (SAĞDAKİ KUTULARLA AYNI RENK + CANLI ÖNERİ) ---
+    # --- REACT INPUT TETİKLEYİCİ (DOKUNULMADI - CANLI ÖNERİ AYNEN KORUNDU) ---
     components.html("""
     <script>
     (function() {
@@ -512,7 +569,7 @@ elif st.session_state.sayfa_modu == "analiz":  # Yükleme bitince bu tertemiz so
     cekme_modu = st.session_state.aktif_mod  # Seçilen örneklem modunu alır
 
     # Üstte koyu temalı geri dönüş ve hızlı mod/miktar güncelleme çubuğu
-    top_c1, top_c2, top_c3, top_c4 = st.columns([1.8, 3.6, 1.6, 1.8])  # Kompakt üst çubuk sütunları
+    top_c1, top_c2, top_c3, top_c4 = st.columns([1.8, 3.2, 1.6, 2.2])  # Kompakt üst çubuk sütunları
     with top_c1:  # Sol üst koyu tema geri dönüş butonu
         if st.button("← Yeni Arama / Vitrin", key="home_logo_btn", type="secondary"):  # Koyu temalı ana vitrine dönüş butonu
             st.session_state.sayfa_modu = "vitrin"  # Ekranı ana vitrin moduna döndürür
@@ -525,8 +582,14 @@ elif st.session_state.sayfa_modu == "analiz":  # Yükleme bitince bu tertemiz so
             st.session_state.aktif_limit = yeni_limit  # Yeni limiti kaydeder
             st.session_state.sayfa_modu = "yukleniyor"  # Yükleme ekranıyla yeniler
             st.rerun()  # Ekranı yeniler
-    with top_c4:  # Sonuç ekranındayken örneklem modunu değiştirme
-        yeni_mod = st.selectbox("Mod", options=["guncel", "dengeli"], index=0 if cekme_modu == "guncel" else 1, format_func=lambda x: "Son İncelemeler (Doğal)" if x == "guncel" else "Dengeli (%50 / %50)", label_visibility="collapsed", key="sonuc_mod")  # Örneklem modu seçici
+    with top_c4:  # Sonuç ekranındayken örneklem modunu değiştirme (Acımasız mod dahil)
+        sonuc_mod_etiketleri = {
+            "guncel": "Son İncelemeler (Doğal)",
+            "dengeli": "Dengeli (%50 / %50)",
+            "acimasiz": "Acımasız (Sadece Olumsuz)"
+        }
+        mod_listesi = ["guncel", "dengeli", "acimasiz"]
+        yeni_mod = st.selectbox("Mod", options=mod_listesi, index=mod_listesi.index(cekme_modu), format_func=lambda x: sonuc_mod_etiketleri[x], label_visibility="collapsed", key="sonuc_mod")  # Örneklem modu seçici
         if yeni_mod != cekme_modu:  # Mod değiştiyse veriyi yeniler
             st.session_state.aktif_mod = yeni_mod  # Yeni modu kaydeder
             st.session_state.sayfa_modu = "yukleniyor"  # Yükleme ekranıyla yeniler
@@ -539,6 +602,7 @@ elif st.session_state.sayfa_modu == "analiz":  # Yükleme bitince bu tertemiz so
         ham_veri = st.session_state.onbellek_veri["ham_veri"]  # Önbellekten inceleme listesini okur
         genel_ozet = st.session_state.onbellek_veri["genel_ozet"]  # Önbellekten genel mağaza özetini okur
         ai_sonuc = st.session_state.onbellek_veri["ai_sonuc"]  # Önbellekten yapay zeka analizini okur
+        analiz_modu = st.session_state.onbellek_veri.get("mod", cekme_modu)  # Verinin çekildiği modu alır
 
         if isinstance(ai_sonuc, list) and len(ai_sonuc) > 0:  # Önbellekte liste olarak kaldıysa
             ai_sonuc = ai_sonuc[0]  # Liste içindeki ilk nesneyi alır
@@ -602,7 +666,9 @@ elif st.session_state.sayfa_modu == "analiz":  # Yükleme bitince bu tertemiz so
             korelasyon_r = df["Oynama Süresi (Saat)"].corr(df["Olumlu mu?"].astype(int))  # Oynama süresi ile memnuniyet arasındaki Pearson korelasyonu
             korelasyon_r = 0.0 if pd.isna(korelasyon_r) else round(korelasyon_r, 3)  # NaN oluşursa güvenli şekilde sıfır yapar
 
-            if abs(korelasyon_r) < 0.1:  # Korelasyon katsayısını anlaşılır Türkçe yoruma çevirir
+            if analiz_modu == "acimasiz":  # Acımasız modda tüm yorumlar olumsuz olduğu için bilgi notu verir
+                kor_aciklama = "Acımasız (Sadece Olumsuz) mod aktif — tüm örneklem eleştirilerden oluştuğu için aşağıdaki tablo eleştiri yapan oyuncuların oynanış süresi dağılımını gösterir."
+            elif abs(korelasyon_r) < 0.1:  # Korelasyon katsayısını anlaşılır Türkçe yoruma çevirir
                 kor_aciklama = "Çok zayıf / nötr ilişki — oynama süresi arttıkça memnuniyet oranında belirgin bir değişim görülmüyor."  # Nötr ilişki yorumu
             elif korelasyon_r >= 0.1:  # Pozitif ilişki varsa
                 kor_aciklama = "Pozitif ilişki — oyunu daha uzun süre oynayan oyuncuların memnuniyet oranı daha yüksek."  # Pozitif ilişki yorumu
@@ -628,7 +694,8 @@ elif st.session_state.sayfa_modu == "analiz":  # Yükleme bitince bu tertemiz so
 
             kor_col1, kor_col2 = st.columns([1.4, 1])  # Solda grafik sağda tablo olacak şekilde 2 sütun açar
             with kor_col1:  # Sol grafik sütunu
-                st.bar_chart(dilim_tablo.set_index("Süre Dilimi")["Olumlu_Oran"], color="#a371f7", height=250)  # Saat dilimlerine göre memnuniyet grafiği
+                grafik_sutun = "İnceleme_Sayısı" if analiz_modu == "acimasiz" else "Olumlu_Oran"  # Acımasız modda eleştirilerin saat dağılımını çizer
+                st.bar_chart(dilim_tablo.set_index("Süre Dilimi")[grafik_sutun], color="#a371f7", height=250)  # Saat dilimi grafiği
             with kor_col2:  # Sağ özet tablo sütunu
                 st.dataframe(dilim_tablo, use_container_width=True, hide_index=True)  # Dilim sayı ve oran tablosu
                 
@@ -638,7 +705,21 @@ elif st.session_state.sayfa_modu == "analiz":  # Yükleme bitince bu tertemiz so
                 st.error("Yapay zeka analizi işlenirken beklenmeyen bir format oluştu. Lütfen tekrar deneyiniz.")  # Güvenli hata mesajı
             elif "hata" in ai_sonuc:  # Gemini API çağrısında hata oluştuysa
                 st.error(ai_sonuc['hata'])  # Hata detayını ekrana yazdırır
-            else:  # Yapay zeka analizi başarıyla üretildiyse kartı gösterir
+            elif analiz_modu == "acimasiz":  # Acımasız mod seçildiyse kategorik eleştiri kartını gösterir
+                st.markdown(f"""
+                <div class="ai-box-acimasiz"> <!-- Acımasız mod kırmızı şeritli analiz kutusu -->
+                    <div class="ai-box-title">AI Acımasız Eleştiri Analizi (Kategori Bazlı Şikayetler) — {oyun_bilgi['ad']}</div>
+                    <div class="ai-section-label-red">Oynanış ve Kontroller Eleştirileri</div>
+                    <div class="ai-section-text">{ai_sonuc.get('oynanis_ve_kontroller', '')}</div>
+                    <div class="ai-section-label-red">Grafik, Atmosfer ve Teknik Sorunlar</div>
+                    <div class="ai-section-text">{ai_sonuc.get('grafik_ve_teknik', '')}</div>
+                    <div class="ai-section-label-red">Hikaye, İçerik ve Tekrar Hissi</div>
+                    <div class="ai-section-text">{ai_sonuc.get('hikaye_ve_icerik', '')}</div>
+                    <div class="ai-section-label-red">Fiyat / Performans ve Genel Şikayet Özeti</div>
+                    <div class="ai-section-text">{ai_sonuc.get('fiyat_performans', '')}</div>
+                </div>
+                """, unsafe_allow_html=True)  # Acımasız mod analiz kartını ekrana basar
+            else:  # Doğal veya Dengeli mod seçildiyse standart analiz kartını gösterir
                 st.markdown(f"""
                 <div class="ai-box"> <!-- Yapay zeka analiz sonuç kartı -->
                     <div class="ai-box-title">AI Bağlamsal İnceleme Analizi — {oyun_bilgi['ad']}</div> <!-- Analiz kartı ana başlığı -->
