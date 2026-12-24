@@ -1,31 +1,53 @@
 # Steam İnceleme ve Duygu Analiz Paneli
 
-Steam mağazasındaki oyunlara ait gerçek oyuncu incelemelerini canlı olarak çeken, istatistiksel olarak görselleştiren ve **Gemini 3.5 Flash Lite** yapay zeka modeli ile bağlamsal analizini çıkaran etkileşimli veri analizi ve yapay zeka uygulamasıdır.
+Steam mağazasındaki oyunlara ait oyuncu incelemelerini canlı olarak toplayan, istatistiksel olarak görselleştiren ve **Gemini 3.5 Flash Lite** modeliyle yorumlayan etkileşimli bir veri analizi uygulamasıdır. Amacı, bir oyunu satın almadan önce daha bilinçli karar verilmesine yardımcı olmaktır.
 
-🔗 **Uygulamanın canlı sürümü:** [steam-data-analysis1.streamlit.app](https://steam-data-analysis1.streamlit.app/)
+🔗 **Canlı sürüm:** [steam-data-analysis1.streamlit.app](https://steam-data-analysis1.streamlit.app/)
 
 ---
 
-## ✨ Öne Çıkan Özellikler
+## 🆕 Güncel Sürümdeki Yenilikler
 
-- **Canlı Steam Katalog Araması:** Oyun adı yazılırken Steam Store Search API (ve kısıtlı ağlar için Steam Community SearchApps yedek servisi) üzerinden anlık kapak görselli ve AppID bilgili otomatik öneriler sunar.
-- **Esnek Örneklem Modları:**
-  - *Son İncelemeler (Doğal):* Oyunun mağazadaki güncel ve filtrelenmemiş gerçek memnuniyet oranını yansıtır.
-  - *Dengeli (%50 Olumlu / %50 Olumsuz):* Yüksek puanlı oyunlarda bile gizli kalmış teknik sorunları ve eleştirileri yakalamak için eşit dağılımlı veri toplar.
-  - *Acımasız (Sadece Olumsuz):* Doğrudan olumsuz incelemeleri (`review_type: 2`) çekerek oyuncuların en çok hangi yönlerden şikayetçi olduğunu derinlemesine inceler.
-- **Oynanış Süresine Göre Memnuniyet Korelasyonu:** Oyuncuların toplam oynama süresi ile olumlu/olumsuz değerlendirmeleri arasındaki **Pearson Korelasyon Katsayısını ($r$)** hesaplar; incelemeleri 4 farklı saat dilimine (*0–2 Saat*, *2–10 Saat*, *10–50 Saat*, *50+ Saat*) bölerek memnuniyet değişimini grafik ve tablo halinde sunar.
-- **Moda Duyarlı Yapay Zeka Bağlamsal Analizi:**
-  - *Doğal / Dengeli Modda:* Oyunun genel algısını, en çok övülen mekaniklerini, eleştirilen yönlerini ve benzer oyun önerilerini yapılandırılmış JSON çıktısıyla özetler.
-  - *Acımasız Modda:* Olumsuz yorumları **Oynanış ve Kontroller**, **Grafik ve Teknik Sorunlar**, **Hikaye ve İçerik** ile **Fiyat / Performans** olmak üzere 4 ana şikayet kategorisine ayırarak raporlar.
-- **Keşifçi Veri Analizi (EDA) ve Görselleştirme:** Olumlu/olumsuz dağılım grafikleri, inceleme dili kırılımları, ortalama oynama süresi metrikleri ve filtrelenebilir inceleme tablosu sunar.
+- **Sistem gereksinimi karşılaştırması:** “Bilgisayarım kaldırır mı?” özelliği eklendi.
+- **Yenilenen arayüz:** Koyu lacivert tema; butonlar, açılır listeler, tablolar ve grafiklerde bütünlük sağlandı. Yükleme ekranı artık tüm ekranı kaplar.
+- **Yorum araçları:** İncelemelerde arama, sıralama ve CSV olarak indirme imkânı eklendi.
+- **Logo ve gezinme:** Sol üstteki logo, ana sayfaya dönüş bağlantısı olarak çalışır.
+
+---
+
+## ✨ Özellikler
+
+### Oyun arama
+Oyun adı veya AppID ile arama yapılır. Öneriler, kapak görseli ve AppID bilgisiyle Steam Store arama servisinden alınır; bu servise ulaşılamazsa Steam Community araması devreye girer.
+
+### Analiz modları
+- **Son İncelemeler (Doğal):** Güncel oyuncu yorumlarının doğal dağılımını yansıtır.
+- **Dengeli (%50 / %50):** Eşit sayıda olumlu ve olumsuz yorum hedefleyerek, yüksek puanlı oyunlarda gözden kaçabilecek eleştirileri görünür kılar.
+- **Acımasız (Sadece Olumsuz):** Yalnızca olumsuz incelemeleri (`review_type: 2`) toplar.
+
+### İstatistik ve görselleştirme
+- Olumlu/olumsuz dağılımı, inceleme dilleri ve ortalama oynama süresi
+- Oynama süresi ile memnuniyet arasındaki **Pearson korelasyon katsayısı (r)**
+- Dört süre dilimine (0–2, 2–10, 10–50, 50+ saat) göre grafik ve tablo
+- Filtrelenebilir, aranabilir ve indirilebilir inceleme tablosu
+
+### Yapay zekâ raporu
+- **Doğal ve Dengeli modlar:** Oyuncu algısı, övülen ve eleştirilen yönler, hedef kitle ve benzer oyun önerileri
+- **Acımasız mod:** Şikâyetler dört başlıkta toplanır: oynanış ve kontroller, grafik ve teknik sorunlar, hikâye ve içerik, fiyat/performans
+
+### Bilgisayarım kaldırır mı?
+Kullanıcı işlemci, ekran kartı, RAM, boş disk alanı ve işletim sistemi bilgisini girer. RAM ve disk alanı, Steam'de yayımlanan minimum gereksinimlerle doğrudan karşılaştırılır; işlemci ve ekran kartı Gemini tarafından değerlendirilir. Sonuç dört karardan biridir: **Rahat çalışır**, **Sınırda**, **Zorlanır** veya **Karar verilemiyor**.
+
+> Bu değerlendirme bir tahmindir, performans garantisi vermez. Yapay zekâ modeli zaman zaman yoğun olabilir; böyle bir durumda işlemi kısa süre sonra yeniden deneyiniz.
 
 ---
 
 ## 🛠️ Kullanılan Teknolojiler
 
-- **Arayüz & Dağıtım:** Python, Streamlit, Streamlit Community Cloud
-- **Veri İşleme & Görselleştirme:** Pandas, Steam Web API (`GetAppReviews`, `storesearch`, `appdetails`, `SearchApps`)
-- **Yapay Zeka (LLM):** Google GenAI SDK (`gemini-3.5-flash-lite`)
+- **Arayüz ve dağıtım:** Python, Streamlit, Streamlit Community Cloud
+- **Veri işleme ve görselleştirme:** Pandas, Altair
+- **Veri kaynakları:** Steam inceleme, mağaza arama ve oyun detay servisleri
+- **Yapay zekâ:** Google GenAI SDK (`gemini-3.5-flash-lite`)
 
 ---
 
@@ -33,25 +55,31 @@ Steam mağazasındaki oyunlara ait gerçek oyuncu incelemelerini canlı olarak �
 
 ```text
 steam-yorum-analizi/
-├── app.py              # Ana Streamlit web arayüzü, canlı veri çekimi, korelasyon ve AI analiz paneli
+├── app.py              # Web arayüzü, veri çekimi, analiz ve yapay zekâ özellikleri
 ├── scraper.py          # Steam inceleme verisi toplama modülü
 ├── analiz.py           # Keşifçi veri analizi ve görselleştirme betiği
-├── requirements.txt    # Bulut ve yerel ortam bağımlılıkları
+├── data/               # Örnek veri ve grafikler
+├── logo.png            # Uygulama logosu
+├── baslat.bat          # Başlatma dosyası (Windows)
+├── requirements.txt    # Bağımlılıklar
 └── .streamlit/
-    └── config.toml     # Karanlık tema yapılandırması
+    └── config.toml     # Tema yapılandırması
 ```
+
+---
+
 ## 🚀 Yerel Ortamda Çalıştırma
 
-1. Depoyu bilgisayarınıza klonlayın:
+1. Depoyu klonlayın:
    ```bash
-   git clone [https://github.com/emirkidrez/steam-yorum-analizi.git](https://github.com/emirkidrez/steam-yorum-analizi.git)
+   git clone https://github.com/emirkidrez/steam-yorum-analizi.git
    cd steam-yorum-analizi
    ```
 2. Gerekli kütüphaneleri yükleyin:
    ```bash
    pip install -r requirements.txt
    ```
-3. Proje ana dizininde `.streamlit/secrets.toml` dosyası oluşturup Gemini API anahtarınızı ekleyin:
+3. `.streamlit/secrets.toml` dosyasını oluşturup Gemini API anahtarınızı ekleyin:
    ```toml
    GEMINI_API_KEY = "API_ANAHTARINIZ"
    ```
