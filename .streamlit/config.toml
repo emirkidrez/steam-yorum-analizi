@@ -3,3 +3,13 @@ base="dark"
 backgroundColor="#0d1117"
 secondaryBackgroundColor="#161b22"
 textColor="#f0f6fc"
+
+[theme]
+base = "dark"  # Koyu tema
+primaryColor = "#66c0f4"  # Steam mavisi vurgu
+backgroundColor = "#070a0f"  # Sayfa zemini
+secondaryBackgroundColor = "#0b0f17"  # Panel ve liste zemini
+textColor = "#eef2f7"  # Yazı rengi
+borderColor = "#1c2533"  # İnce kenarlıklar
+dataframeBorderColor = "#1c2533"  # Tablo çizgileri
+dataframeHeaderBackgroundColor = "#0f1520"  # Tablo başlık zemini
