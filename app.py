@@ -1207,4 +1207,4 @@ elif st.session_state.sayfa_modu == "analiz":  # Burada sonuç ekranında mıyı
             if sira != "Varsayılan sıra":  # Burada sıralama istendi mi baktık
                 filtrelenmis_df = filtrelenmis_df.sort_values("Faydalı Oyu" if sira == "En faydalı" else "Oynama Süresi (Saat)", ascending=False)  # Burada seçime göre büyükten küçüğe dizdik
             st.caption(f"Gösterilen kayıt sayısı: {len(filtrelenmis_df)} / {toplam_yorum}")  # Burada gösterilen kayıt sayısını yazdık
-            steam_tablo(filtrelenmis_df); st.download_button("CSV olarak indir", filtrelenmis_df.to_csv(index=False).encode("utf-8-sig"), "yorumlar.csv", "text/csv")  # Burada tabloyu ve CSV butonunu gösterdik
+            steam_tablo(filtrelenmis_df); st.download_button("CSV olarak indir", filtrelenmis_df.to_csv(index=False).encode("utf-8-sig"), "yorumlar.csv", "text/csv")  # Burada tabloyu ve CSV butonunu gösterdik.
