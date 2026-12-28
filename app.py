@@ -5,6 +5,7 @@ import json  # Burada JSON verisi işleme aracını ekledik
 import altair as alt  # Burada temalı grafik kütüphanesini ekledik
 import base64  # Burada logoyu metne çeviren aracı ekledik (logo.png yoksa metin gözüksün diye)
 import html  # Burada HTML karakterlerini çözen aracı ekledik
+import dil  # Burada dil desteğini ekledik
 import pandas as pd  # Burada tablo işlemleri kütüphanesini ekledik
 import time  # Burada bekleme yapabilmek için ekledik (takılıp yasaklama almayalım diye)
 import os  # Burada sistem ve dosya araçlarını ekledik
@@ -13,7 +14,8 @@ from urllib.parse import quote  # Burada metni URL'ye uygun hale getirdik
 from google import genai  # Burada Gemini yapay zeka kütüphanesini ekledik
 from google.genai import types  # Burada Gemini yanıt ayarlarını ekledik
 
-st.set_page_config(page_title="Steam İnceleme Analizi", layout="wide", initial_sidebar_state="collapsed")  # Burada sekme adını ve düzeni ayarladık
+dil.kur()  # Burada çeviriyi devreye aldık
+st.set_page_config(page_title=dil.cevir("Steam İnceleme Analizi"), layout="wide", initial_sidebar_state="collapsed")  # Burada sekme adını ve düzeni ayarladık
 
 # Burada tüm sayfanın tema stillerini yazdık (arayüz güncelleme değişikliklerini aşağıda yaptık)
 # Burada stil kodlarını sayfaya eklemeye başladık
@@ -149,16 +151,6 @@ st.markdown("""
         display: block !important;  /* Burada görünüm düzenini ayarladık */
     }  /* Burada stil bloğunu kapattık */
 
-    [data-testid="stVerticalBlockBorderWrapper"] {  /* Burada şu stili kurduk: tek parça komut panelinin dış kutusu */
-        background-color: #0b0f17 !important;  /* Burada arka plan rengini verdik */
-        border: 1px solid #1c2533 !important;  /* Burada kenarlık çizgisini ayarladık */
-        border-radius: 16px !important;  /* Burada köşeleri yuvarlattık */
-        padding: 18px 22px 14px 22px !important;  /* Burada iç boşlukları ayarladık */
-        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48) !important;  /* Burada gölge ayarını yaptık */
-    }  /* Burada stil bloğunu kapattık */
-    [data-testid="stVerticalBlockBorderWrapper"] > div {  /* Burada şu stili kurduk: iç sarmalayıcı kenarlık rengi */
-        border-color: #1c2533 !important;  /* Burada kenarlık rengini belirledik */
-    }  /* Burada stil bloğunu kapattık */
 
     .field-label {  /* Burada şu stili kurduk: kutuların üstündeki küçük başlıklar */
         font-size: 0.69rem;  /* Burada yazı boyutunu ayarladık */
@@ -199,45 +191,6 @@ st.markdown("""
         box-shadow: 0 0 0 3px rgba(102, 192, 244, 0.14) !important;  /* Burada gölge ayarını yaptık */
     }  /* Burada stil bloğunu kapattık */
 
-    [data-testid="stVerticalBlockBorderWrapper"] div[data-testid="stPopover"] {  /* Burada şu stili kurduk: bilgi (i) butonu kapsayıcısı */
-        display: flex !important;  /* Burada görünüm düzenini ayarladık */
-        justify-content: center !important;  /* Burada yatay yerleşimi ayarladık */
-        align-items: center !important;  /* Burada dikey hizalamayı ayarladık */
-        width: 100% !important;  /* Burada genişliği ayarladık */
-    }  /* Burada stil bloğunu kapattık */
-    [data-testid="stVerticalBlockBorderWrapper"] div[data-testid="stPopover"] button {  /* Burada şu stili kurduk: tam dairesel bilgi butonu */
-        background-color: #070a0f !important;  /* Burada arka plan rengini verdik */
-        color: #66c0f4 !important;  /* Burada yazı rengini belirledik */
-        border: 1px solid #1f2a3a !important;  /* Burada kenarlık çizgisini ayarladık */
-        border-radius: 50% !important;  /* Burada köşeleri yuvarlattık */
-        width: 44px !important;  /* Burada genişliği ayarladık */
-        height: 44px !important;  /* Burada yüksekliği ayarladık */
-        min-width: 44px !important;  /* Burada en küçük genişliği belirledik */
-        max-width: 44px !important;  /* Burada en büyük genişliği sınırladık */
-        min-height: 44px !important;  /* Burada en küçük yüksekliği belirledik */
-        max-height: 44px !important;  /* Burada en büyük yüksekliği sınırladık */
-        aspect-ratio: 1 / 1 !important;  /* Burada en boy oranını sabitledik */
-        padding: 0 !important;  /* Burada iç boşlukları ayarladık */
-        margin: 0 auto !important;  /* Burada dış boşlukları ayarladık */
-        display: flex !important;  /* Burada görünüm düzenini ayarladık */
-        align-items: center !important;  /* Burada dikey hizalamayı ayarladık */
-        justify-content: center !important;  /* Burada yatay yerleşimi ayarladık */
-        line-height: 1 !important;  /* Burada satır yüksekliğini ayarladık */
-    }  /* Burada stil bloğunu kapattık */
-    [data-testid="stVerticalBlockBorderWrapper"] div[data-testid="stPopover"] button > div,  /* Burada şu stili kurduk: iç div hizalaması */
-    [data-testid="stVerticalBlockBorderWrapper"] div[data-testid="stPopover"] button p {  /* Burada şu stili kurduk: "i" harfi paragraf hizalaması */
-        margin: 0 !important;  /* Burada dış boşlukları ayarladık */
-        padding: 0 !important;  /* Burada iç boşlukları ayarladık */
-        font-size: 1.05rem !important;  /* Burada yazı boyutunu ayarladık */
-        font-weight: 700 !important;  /* Burada yazı kalınlığını ayarladık */
-        line-height: 1 !important;  /* Burada satır yüksekliğini ayarladık */
-        color: #66c0f4 !important;  /* Burada yazı rengini belirledik */
-    }  /* Burada stil bloğunu kapattık */
-    [data-testid="stVerticalBlockBorderWrapper"] div[data-testid="stPopover"] button:hover {  /* Burada şu stili kurduk: hover durumu */
-        background-color: rgba(102, 192, 244, 0.14) !important;  /* Burada arka plan rengini verdik */
-        border-color: #66c0f4 !important;  /* Burada kenarlık rengini belirledik */
-        color: #93d5fb !important;  /* Burada yazı rengini belirledik */
-    }  /* Burada stil bloğunu kapattık */
 
     .stButton > button {  /* Burada şu stili kurduk: ana "Analiz Et" butonu */
         background-color: #f1f5f9 !important;  /* Burada arka plan rengini verdik */
@@ -409,6 +362,15 @@ st.markdown("""
     [data-testid="stDialog"] [role="dialog"], [data-testid="stDialog"] [role="dialog"] > div, div[role="dialog"]:has([data-testid="stExpander"], [data-testid="stSelectbox"]) { background-color: #0b0f17 !important; }  /* Burada şu stili kurduk: pencerenin gri zeminini lacivert yapar */
     [role="dialog"] [data-testid="stWidgetLabel"], [role="dialog"] [data-testid="stWidgetLabel"] * { background: transparent !important; }  /* Burada şu stili kurduk: etiket arkasındaki koyu kutuyu kaldırır */
     .loading-screen { position: fixed !important; inset: 0 !important; z-index: 1000001 !important; margin: 0 !important; min-height: 100vh !important; border: 0 !important; border-radius: 0 !important; background: #070a0f !important; }  /* Burada şu stili kurduk: yükleme ekranı her zaman ortada */
+    .st-key-ust_menu [data-testid="stHorizontalBlock"] { justify-content: flex-end !important; align-items: center !important; flex-wrap: nowrap !important; gap: 8px !important; }  /* Burada butonları sağa yasladık */
+    .st-key-ust_menu [data-testid="stColumn"] { flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; }  /* Burada sütunları içeriğe göre daralttık */
+    .st-key-ust_menu .stButton button { width: auto !important; height: 34px !important; min-height: 34px !important; padding: 0 16px !important; border-radius: 999px !important; background: transparent !important; border: 1px solid #1c2533 !important; color: #9db0c9 !important; white-space: nowrap !important; }  /* Burada butonu küçük hap yaptık */
+    .st-key-ust_menu .stButton button p { font-size: 0.82rem !important; }  /* Burada yazıyı küçülttük */
+    .st-key-ust_menu .stButton button:hover { border-color: #66c0f4 !important; color: #66c0f4 !important; }  /* Burada üzerine gelince mavileştirdik */
+    .st-key-sonuclar { background: #090d14 !important; border: 1px solid #1c2533 !important; border-radius: 12px !important; scrollbar-width: thin; scrollbar-color: #2a3a52 transparent; }  /* Burada pencereyi temaya uydurduk */
+    .st-key-dil button { width: 34px !important; min-width: 34px !important; height: 34px !important; padding: 0 !important; border-radius: 50% !important; }  /* Burada küreyi yuvarlak yaptık */
+    .st-key-dil button div:not(:has(p)):has([data-testid="stIconMaterial"]), .st-key-dil button svg { display: none !important; }
+    .st-key-dil button div { justify-content: center !important; gap: 0 !important; margin: 0 !important; }  /* Burada ok ikonunu gizledik */
 </style>  <!-- Burada stil alanını kapattık -->
 """, unsafe_allow_html=True)  # Burada stil metnini bitirip sayfaya uyguladık
 
@@ -438,6 +400,7 @@ if "aktif_mod" not in st.session_state:  # Burada analiz modu var mı baktık
     st.session_state.aktif_mod = "guncel"  # Burada varsayılan modu güncel yaptık
 
 def steam_grafik(seri, renk, yukseklik=300):  # Burada temalı grafik çizen fonksiyonu tanımladık
+    seri = dil.seri(seri)  # Burada grafik yazılarını çevirdik
     veri = pd.DataFrame({"Kategori": seri.index.astype(str), "Deger": seri.values})  # Burada seriyi grafik tablosuna çevirdik
     grafik = alt.Chart(veri).mark_bar(color=renk, cornerRadiusTopLeft=4, cornerRadiusTopRight=4).encode(  # Burada yuvarlak köşeli sütun grafiği başlattık
         x=alt.X("Kategori:N", sort=None, title=None, axis=alt.Axis(labelAngle=0, labelLimit=130)),  # Burada yatay ekseni sırayı koruyarak ayarladık
@@ -453,6 +416,7 @@ def steam_tablo(veri, yukseklik=440):  # Burada temalı tablo çizen fonksiyonu 
         tablo["Olumlu mu?"] = tablo["Olumlu mu?"].map({True: "Olumlu", False: "Olumsuz"})  # Burada doğru/yanlış yerine yazı gösterdik
     if "Yorum Metni" in tablo:  # Burada yorum metni sütunu var mı
         tablo["Yorum Metni"] = tablo["Yorum Metni"].str.split().str.join(" ")  # Burada satır sonlarını tek boşluk yaptık
+    tablo = dil.tablo(tablo)  # Burada tabloyu seçili dile çevirdik
     govde = tablo.to_html(index=False, escape=True, border=0, classes="steam-tablo", float_format="{:.1f}".format)  # Burada tabloyu güvenli HTML'e çevirdik
     st.html(f'<div class="steam-tablo-kutu" style="max-height:{yukseklik}px">{govde}</div>')  # Burada kaydırılabilir tabloyu ekrana bastık
 
@@ -465,7 +429,10 @@ def marka():  # Burada logo gösteren fonksiyonu tanımladık
     if os.path.exists(logo):  # Burada logo dosyası var mı baktık
         with open(logo, "rb") as dosya:  # Burada logo dosyasını açıp okuduk
             icerik = f'<img src="data:image/png;base64,{base64.b64encode(dosya.read()).decode()}" alt="Ana sayfa">'  # Burada logoyu HTML görseline dönüştürdük
-    st.markdown(f'<a class="marka-link" href="?" target="_self">{icerik}</a>', unsafe_allow_html=True)  # Burada tıklayınca ana sayfaya döndürdük
+    kure, logo_sutun = st.columns([1, 10], vertical_alignment="center")  # Burada küre ve logo yanyana
+    with kure:  # Burada sol küçük sütun
+        dil.secici()  # Burada dünya butonunu koyduk
+    logo_sutun.markdown(f'<a class="marka-link" href="?dil={dil.kod()}" target="_self">{icerik}</a>', unsafe_allow_html=True)  # Burada tıklayınca ana sayfaya döndürdük
 
 def gereksinim_getir(app_id):  # Burada gereksinimleri çeken fonksiyonu tanımladık
     try:  # Burada olası hataya karşı denemeye başladık
@@ -496,7 +463,7 @@ JSON döndür: {{"karar": "Rahat çalışır | Sınırda | Zorlanır | Karar ver
     for deneme in range(2):  # Burada yoğunluk ihtimaline karşı iki deneme
         try:  # Burada isteği hata yakalayarak denedik
             istemci = genai.Client(api_key=api_key)  # Burada Gemini istemcisini değişkende açık tuttuk
-            yanit = istemci.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt, config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.1))  # Burada yapay zekaya karşılaştırma isteği gönderdik
+            yanit = istemci.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt + dil.yz_eki(), config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.1))  # Burada yapay zekaya karşılaştırma isteği gönderdik
             sonuc = json.loads(yanit.text)  # Burada gelen JSON cevabını sözlüğe çevirdik
             return sonuc if isinstance(sonuc, dict) else None  # Burada cevap sözlükse döndürdük, değilse boş
         except Exception as e:  # Burada istek hata verirse yakaladık
@@ -504,7 +471,7 @@ JSON döndür: {{"karar": "Rahat çalışır | Sınırda | Zorlanır | Karar ver
             time.sleep(1.2)  # Burada tekrar denemeden önce biraz bekledik
     return {"hata": hata}  # Burada iki deneme olmazsa hatayı döndürdük
 
-@st.dialog("Bilgisayarım kaldırır mı?")  # Burada bu fonksiyonu açılır pencere yaptık
+@st.dialog(dil.cevir("Bilgisayarım kaldırır mı?"))  # Burada bu fonksiyonu açılır pencere yaptık
 def pc_penceresi(app_id, oyun, api_key):  # Burada sistem kontrol penceresini tanımladık
     st.caption("Ctrl + Shift + Esc → Performans bölümünde CPU ve GPU adlarını görebilirsiniz. Listede yoksa adını yazıp Enter'a basın.")  # Burada donanım bilgisini bulma yolunu gösterdik
     cpu = st.selectbox("İşlemci", ISLEMCILER, index=None, placeholder="Yazarak arayın, örn. 11400H", accept_new_options=True)  # Burada aranabilir işlemci listesi koyduk
@@ -543,6 +510,22 @@ def pc_penceresi(app_id, oyun, api_key):  # Burada sistem kontrol penceresini ta
     with st.expander("Steam'deki gereksinimler"):  # Burada resmi gereksinimler için açılır alan
         st.text(f"{minimum}\n\n{onerilen}")  # Burada minimum ve önerileni gösterdik
 
+def canli_arama(anahtar):  # Burada canlı arama kutusu tanımladık
+    kutu = st.components.v2.component(  # Burada küçük bileşen oluşturduk
+        "canli_arama_" + dil.kod(),  # Burada bileşene isim verdik
+        html=dil.cevir('<input type="text" autocomplete="off" spellcheck="false" aria-label="Oyun Adı veya AppID" placeholder="Stardew Valley, Witcher 3 veya 254700...">'),  # Burada yazı kutusunu koyduk
+        css="input { box-sizing: border-box; width: 100%; height: 44px; padding: 0 14px; background: #070a0f; color: #f8fafc; border: 1px solid #1f2a3a; border-radius: 10px; font-size: 0.91rem; font-family: inherit; outline: none; } input::placeholder { color: #4f5f75; } input:hover { border-color: #324661; } input:focus { border-color: #66c0f4; box-shadow: 0 0 0 3px rgba(102,192,244,0.14); }",  # Burada eski görünümü koruduk
+        js="""export default function ({ parentElement, setStateValue }) {  // Burada bileşeni başlattık
+            const kutu = parentElement.querySelector("input");  // Burada yazı kutusunu bulduk
+            let sayac = null;  // Burada bekleme sayacı tanımladık
+            const gonder = () => { clearTimeout(sayac); setStateValue("q", kutu.value); };  // Burada yazıyı Python'a gönderdik
+            kutu.oninput = () => { clearTimeout(sayac); sayac = setTimeout(gonder, 300); };  // Burada yazma durunca gönderdik
+            kutu.onkeydown = (olay) => { if (olay.key === "Enter") gonder(); };  // Burada Enter'da hemen gönderdik
+            kutu.onblur = gonder;  // Burada kutudan çıkınca gönderdik
+        }""",  # Burada JavaScript kodunu bitirdik
+    )  # Burada bileşen tanımını kapattık
+    return kutu(key=anahtar, default={"q": ""}, on_q_change=lambda: None).q  # Burada yazılan metni döndürdük
+
 def oyun_sec(yeni_id, yeni_ad=""):  # Burada oyun seçme fonksiyonunu tanımladık
     st.session_state.secili_appid = str(yeni_id)  # Burada seçilen oyun kimliğini kaydettik
     st.session_state.secili_oyun_adi = yeni_ad  # Burada seçilen oyun adını kaydettik
@@ -553,6 +536,23 @@ def steam_oyun_ara(sorgu_metni):  # Burada oyun arama fonksiyonunu tanımladık
     if anahtar in st.session_state.arama_onbellegi:  # Burada bu arama önceden yapılmış mı
         return st.session_state.arama_onbellegi[anahtar]  # Burada kayıtlı sonucu hemen döndürdük
     headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0"}  # Burada tarayıcı gibi görünen başlık ekledik
+    try:  # Burada geniş mağaza aramasını denedik
+        ayar = {"term": sorgu_metni, "category1": 998, "infinite": 1, "count": 25, "cc": "TR", "l": "turkish"}  # Burada yalnızca 25 oyun istedik
+        govde = requests.get("https://store.steampowered.com/search/results/", params=ayar, headers=headers, timeout=4).json()["results_html"]  # Burada sonuç HTML'ini aldık
+        genis = []  # Burada geniş sonuç listesi açtık
+        for parca in govde.split("<a ")[1:]:  # Burada her sonucu ayrı gezdik
+            kimlik = re.search(r'data-ds-appid="(\d+)"', parca)  # Burada oyun kimliğini aradık
+            ad = re.search(r'<span class="title">([^<]+)</span>', parca)  # Burada oyun adını aradık
+            fiyat = re.search(r'data-price-final="(\d+)"', parca)  # Burada fiyat bilgisini aradık
+            resim = re.search(r'<img src="([^"]+)"', parca)  # Burada kapak görselini aradık
+            if kimlik and ad:  # Burada kimlik ve ad var mı
+                etiket = "Steam Mağazası" if not fiyat else "Ücretsiz" if fiyat[1] == "0" else f"${int(fiyat[1]) / 100:.2f}"  # Burada fiyat yazısını hazırladık
+                genis.append({"id": kimlik[1], "ad": ad[1], "fiyat": etiket, "img": resim[1] if resim else ""})  # Burada oyunu listeye ekledik
+        if genis:  # Burada sonuç bulundu mu
+            st.session_state.arama_onbellegi[anahtar] = genis  # Burada sonuçları önbelleğe aldık
+            return genis  # Burada geniş listeyi döndürdük
+    except Exception:  # Burada hata olursa yakaladık
+        pass  # Burada eski aramaya geçtik
     try:  # Burada resmi mağaza aramasını denedik
         search_url = "https://store.steampowered.com/api/storesearch/"  # Burada mağaza arama adresini yazdık
         params = {"term": sorgu_metni, "l": "turkish", "cc": "TR"}  # Burada arama kelimesi ve dili ayarladık
@@ -593,7 +593,7 @@ def oyun_detay_ve_gorsel_getir(app_id):  # Burada oyun detaylarını getiren fon
     header_img = f"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{app_id}/header.jpg"  # Burada varsayılan kapak adresini kurduk
     headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0"}  # Burada tarayıcı başlığını ekledik
     try:  # Burada mağaza detaylarını çekmeyi denedik
-        store_url = f"https://store.steampowered.com/api/appdetails?appids={app_id}&l=turkish"  # Burada oyun detay adresini kurduk
+        store_url = f"https://store.steampowered.com/api/appdetails?appids={app_id}&l={dil.steam_dili()}"  # Burada oyun detay adresini kurduk
         res = requests.get(store_url, headers=headers, timeout=4).json()  # Burada detay verisini JSON olarak aldık
         if str(app_id) in res and res[str(app_id)].get("success"):  # Burada cevap başarılı mı kontrol ettik
             data = res[str(app_id)]["data"]  # Burada asıl oyun verisini ayırdık
@@ -769,7 +769,7 @@ def gemini_ile_derin_analiz(df, oyun_bilgi, genel_ozet, api_key, mod="guncel"): 
         try:  # Burada isteği hata yakalayarak denedik
             response = client.models.generate_content(  # Burada Gemini'ye analiz isteği göndermeye başladık
                 model=model_adi,  # Burada hangi modelin kullanılacağını verdik
-                contents=prompt,  # Burada hazırladığımız talimatı gönderdik
+                contents=prompt + dil.yz_eki(),  # Burada hazırladığımız talimatı gönderdik
                 config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.3)  # Burada JSON cevap ve düşük yaratıcılık
             )  # Burada istek ayarlarını tamamladık
             parsed = json.loads(response.text)  # Burada cevap metnini JSON'a çevirdik
@@ -796,6 +796,11 @@ except Exception:  # Burada secrets yoksa oluşan hatayı yakaladık
 # =====================================================================
 # 1. EKRAN MODU: TAM EKRAN YÜKLEME
 # =====================================================================
+if st.session_state.get("rapor"):  # Burada rapor istendi mi baktık
+    import rapor  # Burada rapor sayfasını ekledik
+    rapor.goster()  # Burada rapor sayfasını çizdik
+    st.stop()  # Burada diğer ekranları durdurduk
+
 if st.session_state.sayfa_modu == "yukleniyor":  # Burada yükleme ekranı modunda mıyız baktık
     temiz_id = st.session_state.secili_appid  # Burada seçili oyun kimliğini aldık
     aktif_mod = st.session_state.aktif_mod  # Burada seçili analiz modunu aldık
@@ -827,7 +832,9 @@ elif st.session_state.sayfa_modu == "vitrin":  # Burada vitrin modunda mıyız b
     nav_l, nav_r = st.columns([1.6, 1.4])  # Burada üst menüyü iki sütuna böldük
     with nav_l:  # Burada sol sütuna içerik koymaya başladık
         marka()  # Burada tıklanabilir logoyu gösterdik
-    with nav_r:  # Burada sağ sütuna içerik koymaya başladık
+    nav_rapor, nav_bilgi = nav_r.container(key="ust_menu").columns(2)  # Burada sağ menüyü ikiye böldük
+    nav_rapor.button("Araştırma Raporu", key="rapor_btn", on_click=lambda: st.session_state.update(rapor=True), use_container_width=True)  # Burada rapor butonunu koyduk
+    with nav_bilgi:  # Burada sağ sütuna içerik koymaya başladık
         with st.container(key="ust_rozet"), st.popover("Nasıl çalışır?"):  # Burada nasıl çalışır açılır kutusunu kurduk
             # Burada bilgi kutusunun metnini yazdık
             st.markdown("""
@@ -859,7 +866,7 @@ elif st.session_state.sayfa_modu == "vitrin":  # Burada vitrin modunda mıyız b
         cmd_col1, cmd_col2, cmd_col3, cmd_col4, cmd_col5 = st.columns([2.4, 1.45, 2.55, 0.6, 1.2])  # Burada paneli beş sütuna böldük
         with cmd_col1:  # Burada arama kutusu sütununa geçtik
             st.markdown('<span class="field-label">Oyun Adı veya AppID</span>', unsafe_allow_html=True)  # Burada arama kutusunun etiketini yazdık
-            arama_girdisi = st.text_input("Oyun Adı veya AppID", placeholder="Stardew Valley, Witcher 3 veya 254700...", label_visibility="collapsed", key=f"canli_oyun_kutusu_{st.session_state.arama_versiyon}")  # Burada oyun arama kutusunu koyduk
+            arama_girdisi = canli_arama(f"canli_oyun_kutusu_{st.session_state.arama_versiyon}")  # Burada canlı kutuyu koyduk
         with cmd_col2:  # Burada örneklem sütununa geçtik
             st.markdown('<span class="field-label">Örneklem</span>', unsafe_allow_html=True)  # Burada örneklem etiketini yazdık
             yorum_limiti = st.selectbox("Veri Miktarı", options=[100, 200, 300, 500], index=1, format_func=lambda x: f"{x} İnceleme", label_visibility="collapsed")  # Burada yorum sayısını seçtirdik
@@ -904,8 +911,9 @@ elif st.session_state.sayfa_modu == "vitrin":  # Burada vitrin modunda mıyız b
         canli_sonuclar = steam_oyun_ara(temiz_girdi)  # Burada yazılan ada uyan oyunları aradık
         if canli_sonuclar:  # Burada öneri var mı baktık
             st.markdown("##### Eşleşen Steam Oyunları")  # Burada öneri listesinin başlığını yazdık
+            liste = st.container(height=420, key="sonuclar")  # Burada kaydırmalı pencere açtık
             for item in canli_sonuclar:  # Burada her öneriyi tek tek gezdik
-                s_col1, s_col2 = st.columns([5.5, 1.2])  # Burada öneri satırını iki sütuna böldük
+                s_col1, s_col2 = liste.columns([5.5, 1.2])  # Burada öneri satırını iki sütuna böldük
                 with s_col1:  # Burada oyun bilgisi sütununa geçtik
                     # Burada öneri kartını çizmeye başladık
                     st.markdown(f"""
@@ -984,39 +992,6 @@ elif st.session_state.sayfa_modu == "vitrin":  # Burada vitrin modunda mıyız b
             """, unsafe_allow_html=True)  # Burada küçük kartı sayfaya bastık
             st.button("İncele", key=f"btn_{oyun['id']}", type="secondary", on_click=oyun_sec, args=(oyun["id"], oyun["ad"]), use_container_width=True)  # Burada kartın altına inceleme butonu koyduk
 
-    # Burada canlı arama için JavaScript ekledik
-    components.html("""
-    <script>  // Burada JavaScript kodunu başlattık
-    (function() {  // Burada kendiliğinden çalışan fonksiyon açtık
-        const doc = window.parent.document;  // Burada ana sayfaya erişim sağladık
-        let timer = null;  // Burada bekleme zamanlayıcısı tanımladık
-        function bagla() {  // Burada kutuyu dinleyen fonksiyon yazdık
-            const input = doc.querySelector('input[placeholder*="Stardew Valley"]');  // Burada arama kutusunu sayfada bulduk
-            if (!input || input.dataset.canliAktif === "1") return;  // Burada kutu yoksa veya bağlıysa çıktık
-            input.dataset.canliAktif = "1";  // Burada kutuyu bağlandı diye işaretledik
-            input.addEventListener('input', function() {  // Burada her yazışta çalışacak olay ekledik
-                clearTimeout(timer);  // Burada önceki beklemeyi iptal ettik
-                const val = input.value;  // Burada yazılan metni aldık
-                const pos = input.selectionStart;  // Burada imleç konumunu sakladık
-                timer = setTimeout(function() {  // Burada yazma durunca çalışacak sayaç kurduk
-                    if (val.trim().length >= 2 || val.trim().length === 0) {  // Burada yazı uzunluğunu kontrol ettik
-                        input.blur();  // Burada kutudan çıkıp aramayı tetikledik
-                        setTimeout(function() {  // Burada kısa süre sonra devam ettik
-                            const yeniInput = doc.querySelector('input[placeholder*="Stardew Valley"]');  // Burada yenilenen arama kutusunu bulduk
-                            if (yeniInput) {  // Burada yeni kutu bulundu mu baktık
-                                yeniInput.focus();  // Burada kutuya yeniden odaklandık
-                                try { yeniInput.setSelectionRange(pos, pos); } catch(e) {}  // Burada imleci eski yerine koyduk
-                            }  // Burada açık olan bloğu kapattık
-                        }, 90);  // Burada 90 milisaniye bekleme verdik
-                    }  // Burada açık olan bloğu kapattık
-                }, 350);  // Burada 350 milisaniye bekleme verdik
-            });  // Burada açık olan bloğu kapattık
-        }  // Burada açık olan bloğu kapattık
-        bagla();  // Burada bağlama fonksiyonunu çalıştırdık
-        new MutationObserver(bagla).observe(doc.body, { childList: true, subtree: true });  // Burada sayfa değişince tekrar bağladık
-    })();  // Burada ana fonksiyonu kapatıp çalıştırdık
-    </script>  <!-- Burada JavaScript kodunu bitirdik -->
-    """, height=0)  # Burada kodu görünmez bileşen olarak çalıştırdık
 
 # =====================================================================
 # 3. EKRAN MODU: ANALİZ SONUÇ EKRANI

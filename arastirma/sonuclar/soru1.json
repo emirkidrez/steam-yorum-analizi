@@ -1,0 +1,307 @@
+{
+ "egitim": 5893,
+ "test": 1994,
+ "test_oyunu": 10,
+ "basit_model": {
+  "dogruluk": 0.8024,
+  "f1": 0.802
+ },
+ "distilbert": {
+  "dogruluk": 0.8551,
+  "f1": 0.8547
+ },
+ "matris": [
+  [
+   900,
+   96
+  ],
+  [
+   193,
+   805
+  ]
+ ],
+ "turlar": [
+  {
+   "dogruluk": 0.8599,
+   "f1": 0.8594
+  },
+  {
+   "dogruluk": 0.8624,
+   "f1": 0.8621
+  },
+  {
+   "dogruluk": 0.8904,
+   "f1": 0.8904
+  }
+ ],
+ "olumlu_kelimeler": [
+  [
+   "love",
+   1.4704674503611395,
+   9
+  ],
+  [
+   "great",
+   1.3721735094053746,
+   11
+  ],
+  [
+   "awesome",
+   1.2667445926024812,
+   3
+  ],
+  [
+   "good",
+   1.110547058887858,
+   8
+  ],
+  [
+   "fun",
+   1.0075000031976988,
+   9
+  ],
+  [
+   "overall",
+   0.9443870955570068,
+   4
+  ],
+  [
+   "best",
+   0.8437264424141351,
+   5
+  ],
+  [
+   "well",
+   0.6654600865959273,
+   5
+  ],
+  [
+   "ever",
+   0.43768464456855627,
+   5
+  ],
+  [
+   "must",
+   0.4264771408867091,
+   3
+  ],
+  [
+   "lots",
+   0.4033114923494092,
+   3
+  ],
+  [
+   "there",
+   0.3978036318084222,
+   4
+  ],
+  [
+   "lot",
+   0.3823898661664446,
+   3
+  ],
+  [
+   "very",
+   0.32005401623050045,
+   5
+  ],
+  [
+   "recommend",
+   0.31748005763477816,
+   8
+  ]
+ ],
+ "olumsuz_kelimeler": [
+  [
+   "trash",
+   -1.4237637202190754,
+   3
+  ],
+  [
+   "terrible",
+   -0.9338473174765581,
+   3
+  ],
+  [
+   "paradox",
+   -0.8775043127650042,
+   3
+  ],
+  [
+   "too",
+   -0.6753335837963119,
+   6
+  ],
+  [
+   "dont",
+   -0.6699918465354361,
+   7
+  ],
+  [
+   "fix",
+   -0.5536463684793649,
+   3
+  ],
+  [
+   "support",
+   -0.5386769370331118,
+   3
+  ],
+  [
+   "mode",
+   -0.5317099852511699,
+   3
+  ],
+  [
+   "hype",
+   -0.5039093709178454,
+   3
+  ],
+  [
+   "update",
+   -0.4444239821907277,
+   3
+  ],
+  [
+   "bad",
+   -0.40840193436609945,
+   5
+  ],
+  [
+   "complete",
+   -0.38201386118210695,
+   3
+  ],
+  [
+   "not",
+   -0.36085780024099146,
+   19
+  ],
+  [
+   "buy",
+   -0.34462230493469787,
+   3
+  ],
+  [
+   "remake",
+   -0.31494674817520374,
+   3
+  ]
+ ],
+ "ornekler": [
+  {
+   "metin": "Dec. 8.: Hunt won't start after today's 2.1 update (\"Bad Image\" error, v8_libplatform.dll, status 0xc0e90002)? Cause: Windows Smart App Control (SAC) is blocking the new DLL, most likely because it isn't digitally signed yet. Crytek will probably ship a signed version in the coming days, so you can also just wait. If you want to play right away, turn SAC",
+   "gercek": 1,
+   "kelimeler": [
+    [
+     "vlibplatformdll",
+     -0.525
+    ],
+    [
+     "sac",
+     -0.292
+    ],
+    [
+     "image",
+     -0.288
+    ],
+    [
+     "bad",
+     -0.261
+    ],
+    [
+     "cause",
+     -0.257
+    ],
+    [
+     "dll",
+     -0.216
+    ],
+    [
+     "dec",
+     -0.214
+    ],
+    [
+     "blocking",
+     -0.213
+    ]
+   ]
+  },
+  {
+   "metin": "Paradox has definitely been getting worse and messing a lot of stuff up recently, but it's a great game. Lots to learn and so so many different ways to play it.",
+   "gercek": 1,
+   "kelimeler": [
+    [
+     "great",
+     1.873
+    ],
+    [
+     "paradox",
+     -1.327
+    ],
+    [
+     "game",
+     1.051
+    ],
+    [
+     "but",
+     0.683
+    ],
+    [
+     "lots",
+     0.661
+    ],
+    [
+     "it's",
+     0.583
+    ],
+    [
+     "worse",
+     -0.503
+    ],
+    [
+     "learn",
+     0.432
+    ]
+   ]
+  },
+  {
+   "metin": "I have no complaints. Everything was immaculate: story, gameplay, pacing, sound design, graphics... all top notch. You can expect a thrilling 12 hours that's worth every penny.",
+   "gercek": 1,
+   "kelimeler": [
+    [
+     "thrilling",
+     1.111
+    ],
+    [
+     "worth",
+     1.106
+    ],
+    [
+     "that's",
+     0.49
+    ],
+    [
+     "every",
+     0.416
+    ],
+    [
+     "notch",
+     0.408
+    ],
+    [
+     "immaculate",
+     0.341
+    ],
+    [
+     "hours",
+     0.317
+    ],
+    [
+     "top",
+     0.309
+    ]
+   ]
+  }
+ ]
+}
