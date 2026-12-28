@@ -1,0 +1,4863 @@
+{
+ "oyun_sayisi": 50,
+ "ortanca_puan": 90.25,
+ "test_sayisi": 48,
+ "bonferroni_siniri": 0.00104,
+ "kurallar": [
+  {
+   "eger": [
+    "RPG",
+    "Simulation"
+   ],
+   "ise": [
+    "Life Sim"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 6.25,
+   "puan": 91.1,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Agriculture"
+   ],
+   "ise": [
+    "Relaxing"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 5.56,
+   "puan": 92.0,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Farming Sim"
+   ],
+   "ise": [
+    "Relaxing"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 5.56,
+   "puan": 92.0,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Agriculture",
+    "Farming Sim"
+   ],
+   "ise": [
+    "Relaxing"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 5.56,
+   "puan": 92.0,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Agriculture",
+    "Simulation"
+   ],
+   "ise": [
+    "Relaxing"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 5.56,
+   "puan": 92.0,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Farming Sim",
+    "Simulation"
+   ],
+   "ise": [
+    "Relaxing"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 5.56,
+   "puan": 92.0,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Farming Sim"
+   ],
+   "ise": [
+    "Agriculture"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 5.56,
+   "puan": 92.2,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Farming Sim",
+    "Simulation"
+   ],
+   "ise": [
+    "Agriculture"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 5.56,
+   "puan": 92.2,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Farming Sim",
+    "Sandbox"
+   ],
+   "ise": [
+    "Agriculture"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 5.56,
+   "puan": 93.7,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Co-op",
+    "FPS"
+   ],
+   "ise": [
+    "Team-Based"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 4.94,
+   "puan": 74.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "FPS",
+    "Online Co-Op"
+   ],
+   "ise": [
+    "Team-Based"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 4.94,
+   "puan": 75.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "FPS",
+    "Tactical"
+   ],
+   "ise": [
+    "Team-Based"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 4.94,
+   "puan": 79.3,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Shooter",
+    "Tactical"
+   ],
+   "ise": [
+    "Team-Based"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 4.94,
+   "puan": 79.3,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Horror",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 4.44,
+   "puan": 88.8,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 4.44,
+   "puan": 88.8,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Shooter",
+    "Third Person"
+   ],
+   "ise": [
+    "Third-Person Shooter"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 4.44,
+   "puan": 78.5,
+   "yuksek_puanli": 3
+  },
+  {
+   "eger": [
+    "Action",
+    "Horror"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 12,
+   "guven": 1.0,
+   "lift": 4.17,
+   "puan": 90.8,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Gore",
+    "Horror"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 12,
+   "guven": 1.0,
+   "lift": 4.17,
+   "puan": 90.8,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Horror"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 11,
+   "guven": 1.0,
+   "lift": 4.17,
+   "puan": 92.3,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Survival Horror"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 4.17,
+   "puan": 90.2,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Action",
+    "Horror"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 4.17,
+   "puan": 90.2,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Action",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 4.17,
+   "puan": 90.2,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Atmospheric",
+    "Horror"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 10,
+   "guven": 1.0,
+   "lift": 4.17,
+   "puan": 89.5,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Gore",
+    "Horror"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 4.17,
+   "puan": 90.2,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Gore",
+    "Survival"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 10,
+   "guven": 1.0,
+   "lift": 4.17,
+   "puan": 93.0,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Gore",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 4.17,
+   "puan": 90.2,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Horror",
+    "Survival"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 10,
+   "guven": 1.0,
+   "lift": 4.17,
+   "puan": 93.0,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Horror",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 4.17,
+   "puan": 90.2,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Zombies"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 4.17,
+   "puan": 91.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "FPS",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Team-Based"
+   ],
+   "oyun": 9,
+   "guven": 0.75,
+   "lift": 4.17,
+   "puan": 75.5,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "FPS",
+    "Shooter"
+   ],
+   "ise": [
+    "Team-Based"
+   ],
+   "oyun": 9,
+   "guven": 0.75,
+   "lift": 4.17,
+   "puan": 75.5,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Horror",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 4.17,
+   "puan": 89.7,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Zombies"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 4.17,
+   "puan": 91.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Atmospheric",
+    "Zombies"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 4.17,
+   "puan": 88.4,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Horror",
+    "Shooter"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 4.17,
+   "puan": 89.4,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Survival",
+    "Zombies"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 4.17,
+   "puan": 92.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Horror"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 9,
+   "guven": 0.82,
+   "lift": 4.09,
+   "puan": 91.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Co-op",
+    "Shooter"
+   ],
+   "ise": [
+    "Team-Based"
+   ],
+   "oyun": 8,
+   "guven": 0.73,
+   "lift": 4.04,
+   "puan": 74.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "First-Person",
+    "Shooter"
+   ],
+   "ise": [
+    "Team-Based"
+   ],
+   "oyun": 8,
+   "guven": 0.73,
+   "lift": 4.04,
+   "puan": 75.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Online Co-Op",
+    "Shooter"
+   ],
+   "ise": [
+    "Team-Based"
+   ],
+   "oyun": 8,
+   "guven": 0.73,
+   "lift": 4.04,
+   "puan": 75.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Atmospheric",
+    "Horror"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 4.0,
+   "puan": 88.4,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Gore",
+    "Survival"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 4.0,
+   "puan": 92.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Horror",
+    "Survival"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 4.0,
+   "puan": 92.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Horror"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 12,
+   "guven": 0.92,
+   "lift": 3.85,
+   "puan": 90.8,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Horror"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 10,
+   "guven": 0.77,
+   "lift": 3.85,
+   "puan": 90.2,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Horror"
+   ],
+   "oyun": 11,
+   "guven": 1.0,
+   "lift": 3.85,
+   "puan": 92.3,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Gore",
+    "Survival"
+   ],
+   "ise": [
+    "Horror"
+   ],
+   "oyun": 10,
+   "guven": 1.0,
+   "lift": 3.85,
+   "puan": 93.0,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Zombies"
+   ],
+   "ise": [
+    "Horror"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 3.85,
+   "puan": 91.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Gore"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 11,
+   "guven": 0.92,
+   "lift": 3.82,
+   "puan": 92.3,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Gore",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 11,
+   "guven": 0.92,
+   "lift": 3.82,
+   "puan": 92.3,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Gore"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 9,
+   "guven": 0.75,
+   "lift": 3.75,
+   "puan": 91.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Gore",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 9,
+   "guven": 0.75,
+   "lift": 3.75,
+   "puan": 91.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Military"
+   ],
+   "ise": [
+    "War"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 3.7,
+   "puan": 84.6,
+   "yuksek_puanli": 0
+  },
+  {
+   "eger": [
+    "Atmospheric",
+    "Survival"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 3.7,
+   "puan": 91.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Gore",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 8,
+   "guven": 0.73,
+   "lift": 3.64,
+   "puan": 88.8,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Survival Horror"
+   ],
+   "ise": [
+    "Gore"
+   ],
+   "oyun": 12,
+   "guven": 1.0,
+   "lift": 3.57,
+   "puan": 90.8,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Action",
+    "Horror"
+   ],
+   "ise": [
+    "Gore"
+   ],
+   "oyun": 12,
+   "guven": 1.0,
+   "lift": 3.57,
+   "puan": 90.8,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Action",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Gore"
+   ],
+   "oyun": 12,
+   "guven": 1.0,
+   "lift": 3.57,
+   "puan": 90.8,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Horror"
+   ],
+   "ise": [
+    "Gore"
+   ],
+   "oyun": 11,
+   "guven": 1.0,
+   "lift": 3.57,
+   "puan": 92.3,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Gore"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 10,
+   "guven": 0.71,
+   "lift": 3.57,
+   "puan": 90.2,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Action",
+    "Gore"
+   ],
+   "ise": [
+    "Zombies"
+   ],
+   "oyun": 10,
+   "guven": 0.71,
+   "lift": 3.57,
+   "puan": 90.2,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Atmospheric",
+    "Horror"
+   ],
+   "ise": [
+    "Gore"
+   ],
+   "oyun": 10,
+   "guven": 1.0,
+   "lift": 3.57,
+   "puan": 89.5,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Atmospheric",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Gore"
+   ],
+   "oyun": 10,
+   "guven": 1.0,
+   "lift": 3.57,
+   "puan": 89.5,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Horror",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Gore"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 3.57,
+   "puan": 89.7,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Gore"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 3.57,
+   "puan": 89.7,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Atmospheric",
+    "Zombies"
+   ],
+   "ise": [
+    "Gore"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 3.57,
+   "puan": 88.4,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Horror",
+    "Shooter"
+   ],
+   "ise": [
+    "Gore"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 3.57,
+   "puan": 89.4,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Shooter",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Gore"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 3.57,
+   "puan": 89.4,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Gore",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Horror"
+   ],
+   "oyun": 11,
+   "guven": 0.92,
+   "lift": 3.53,
+   "puan": 92.3,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Survival"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 3.47,
+   "puan": 93.0,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Survival"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 3.47,
+   "puan": 93.0,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Atmospheric",
+    "Survival"
+   ],
+   "ise": [
+    "Horror"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 3.42,
+   "puan": 91.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "First-Person",
+    "Shooter"
+   ],
+   "ise": [
+    "FPS"
+   ],
+   "oyun": 11,
+   "guven": 1.0,
+   "lift": 3.33,
+   "puan": 78.9,
+   "yuksek_puanli": 2
+  },
+  {
+   "eger": [
+    "Team-Based"
+   ],
+   "ise": [
+    "FPS"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 3.33,
+   "puan": 75.5,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Action",
+    "Team-Based"
+   ],
+   "ise": [
+    "FPS"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 3.33,
+   "puan": 75.5,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Shooter",
+    "Tactical"
+   ],
+   "ise": [
+    "FPS"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 3.33,
+   "puan": 80.0,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Action",
+    "Strategy"
+   ],
+   "ise": [
+    "Tactical"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 3.33,
+   "puan": 80.5,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "First-Person",
+    "Tactical"
+   ],
+   "ise": [
+    "FPS"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 3.33,
+   "puan": 80.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "First-Person",
+    "Team-Based"
+   ],
+   "ise": [
+    "FPS"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 3.33,
+   "puan": 75.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "War"
+   ],
+   "ise": [
+    "Strategy"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 3.33,
+   "puan": 84.6,
+   "yuksek_puanli": 0
+  },
+  {
+   "eger": [
+    "Strategy",
+    "Tactical"
+   ],
+   "ise": [
+    "War"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 3.33,
+   "puan": 83.0,
+   "yuksek_puanli": 0
+  },
+  {
+   "eger": [
+    "Gore"
+   ],
+   "ise": [
+    "Horror"
+   ],
+   "oyun": 12,
+   "guven": 0.86,
+   "lift": 3.3,
+   "puan": 90.8,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Horror"
+   ],
+   "ise": [
+    "Survival"
+   ],
+   "oyun": 10,
+   "guven": 0.91,
+   "lift": 3.25,
+   "puan": 93.0,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Atmospheric",
+    "Shooter"
+   ],
+   "ise": [
+    "Gore"
+   ],
+   "oyun": 9,
+   "guven": 0.9,
+   "lift": 3.21,
+   "puan": 88.6,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Action",
+    "Survival"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 10,
+   "guven": 0.77,
+   "lift": 3.21,
+   "puan": 93.0,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Survival"
+   ],
+   "ise": [
+    "Horror"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 3.21,
+   "puan": 93.0,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Shooter"
+   ],
+   "ise": [
+    "Gore"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 3.17,
+   "puan": 91.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Shooter"
+   ],
+   "ise": [
+    "Survival"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 3.17,
+   "puan": 90.3,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Zombies"
+   ],
+   "ise": [
+    "Survival"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 3.17,
+   "puan": 92.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Atmospheric",
+    "Survival"
+   ],
+   "ise": [
+    "Gore"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 3.17,
+   "puan": 91.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Shooter",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Gore"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 3.17,
+   "puan": 91.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Shooter",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Survival"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 3.17,
+   "puan": 90.3,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Zombies"
+   ],
+   "ise": [
+    "Survival"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 3.17,
+   "puan": 92.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Strategy"
+   ],
+   "ise": [
+    "War"
+   ],
+   "oyun": 11,
+   "guven": 0.73,
+   "lift": 3.06,
+   "puan": 84.2,
+   "yuksek_puanli": 0
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "War"
+   ],
+   "ise": [
+    "Strategy"
+   ],
+   "oyun": 10,
+   "guven": 0.91,
+   "lift": 3.03,
+   "puan": 84.2,
+   "yuksek_puanli": 0
+  },
+  {
+   "eger": [
+    "Survival"
+   ],
+   "ise": [
+    "Survival Horror"
+   ],
+   "oyun": 10,
+   "guven": 0.71,
+   "lift": 2.98,
+   "puan": 93.0,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Action",
+    "Horror"
+   ],
+   "ise": [
+    "Survival"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 2.98,
+   "puan": 93.0,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Gore"
+   ],
+   "ise": [
+    "Survival"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 2.98,
+   "puan": 93.0,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Gore",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Survival"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 2.98,
+   "puan": 93.0,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Military"
+   ],
+   "ise": [
+    "Strategy"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.96,
+   "puan": 84.5,
+   "yuksek_puanli": 0
+  },
+  {
+   "eger": [
+    "Team-Based"
+   ],
+   "ise": [
+    "Tactical"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.96,
+   "puan": 79.3,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Action",
+    "Team-Based"
+   ],
+   "ise": [
+    "Tactical"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.96,
+   "puan": 79.3,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Co-op",
+    "FPS"
+   ],
+   "ise": [
+    "Tactical"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.96,
+   "puan": 79.7,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Co-op",
+    "Strategy"
+   ],
+   "ise": [
+    "Tactical"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.96,
+   "puan": 81.0,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "First-Person",
+    "Online Co-Op"
+   ],
+   "ise": [
+    "FPS"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.96,
+   "puan": 77.0,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "FPS",
+    "Online Co-Op"
+   ],
+   "ise": [
+    "Tactical"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.96,
+   "puan": 80.7,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Team-Based"
+   ],
+   "ise": [
+    "Tactical"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.96,
+   "puan": 79.3,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Third-Person Shooter"
+   ],
+   "ise": [
+    "Third Person"
+   ],
+   "oyun": 10,
+   "guven": 1.0,
+   "lift": 2.94,
+   "puan": 81.0,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Action",
+    "Third-Person Shooter"
+   ],
+   "ise": [
+    "Third Person"
+   ],
+   "oyun": 10,
+   "guven": 1.0,
+   "lift": 2.94,
+   "puan": 81.0,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Third-Person Shooter"
+   ],
+   "ise": [
+    "Third Person"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 2.94,
+   "puan": 88.5,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Casual",
+    "Simulation"
+   ],
+   "ise": [
+    "Sandbox"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 2.94,
+   "puan": 93.4,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Third-Person Shooter"
+   ],
+   "ise": [
+    "Third Person"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 2.94,
+   "puan": 88.5,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Action",
+    "First-Person"
+   ],
+   "ise": [
+    "FPS"
+   ],
+   "oyun": 14,
+   "guven": 0.88,
+   "lift": 2.92,
+   "puan": 82.1,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Zombies"
+   ],
+   "ise": [
+    "Survival"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 2.86,
+   "puan": 92.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Action",
+    "Zombies"
+   ],
+   "ise": [
+    "Survival"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 2.86,
+   "puan": 92.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "First-Person",
+    "Multiplayer"
+   ],
+   "ise": [
+    "FPS"
+   ],
+   "oyun": 11,
+   "guven": 0.85,
+   "lift": 2.82,
+   "puan": 80.1,
+   "yuksek_puanli": 3
+  },
+  {
+   "eger": [
+    "Team-Based"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 2.78,
+   "puan": 75.5,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Action",
+    "Team-Based"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 2.78,
+   "puan": 75.5,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Co-op",
+    "FPS"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 2.78,
+   "puan": 75.9,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "FPS",
+    "Online Co-Op"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 2.78,
+   "puan": 76.7,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Team-Based"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 2.78,
+   "puan": 75.5,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Life Sim"
+   ],
+   "ise": [
+    "RPG"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 2.78,
+   "puan": 91.1,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "First-Person",
+    "Tactical"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 2.78,
+   "puan": 80.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Horror"
+   ],
+   "ise": [
+    "Survival"
+   ],
+   "oyun": 10,
+   "guven": 0.77,
+   "lift": 2.75,
+   "puan": 93.0,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Action",
+    "Survival"
+   ],
+   "ise": [
+    "Gore"
+   ],
+   "oyun": 10,
+   "guven": 0.77,
+   "lift": 2.75,
+   "puan": 93.0,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "First-Person"
+   ],
+   "ise": [
+    "FPS"
+   ],
+   "oyun": 14,
+   "guven": 0.82,
+   "lift": 2.75,
+   "puan": 82.1,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Co-op",
+    "First-Person"
+   ],
+   "ise": [
+    "FPS"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 2.67,
+   "puan": 76.0,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Agriculture"
+   ],
+   "ise": [
+    "Sandbox"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.61,
+   "puan": 93.7,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Casual"
+   ],
+   "ise": [
+    "Sandbox"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.61,
+   "puan": 93.4,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Farming Sim"
+   ],
+   "ise": [
+    "Sandbox"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.61,
+   "puan": 93.7,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Team-Based"
+   ],
+   "ise": [
+    "First-Person"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.61,
+   "puan": 75.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Action",
+    "Team-Based"
+   ],
+   "ise": [
+    "First-Person"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.61,
+   "puan": 75.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Agriculture",
+    "Simulation"
+   ],
+   "ise": [
+    "Sandbox"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.61,
+   "puan": 93.7,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Farming Sim",
+    "Simulation"
+   ],
+   "ise": [
+    "Sandbox"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.61,
+   "puan": 93.7,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Team-Based"
+   ],
+   "ise": [
+    "First-Person"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.61,
+   "puan": 75.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Open World",
+    "Simulation"
+   ],
+   "ise": [
+    "Sandbox"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.61,
+   "puan": 93.4,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Gore"
+   ],
+   "ise": [
+    "Survival"
+   ],
+   "oyun": 10,
+   "guven": 0.71,
+   "lift": 2.55,
+   "puan": 93.0,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "FPS",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 11,
+   "guven": 0.92,
+   "lift": 2.55,
+   "puan": 78.2,
+   "yuksek_puanli": 2
+  },
+  {
+   "eger": [
+    "Agriculture"
+   ],
+   "ise": [
+    "Simulation"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 2.5,
+   "puan": 92.2,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Farming Sim"
+   ],
+   "ise": [
+    "Simulation"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 2.5,
+   "puan": 92.2,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "War"
+   ],
+   "ise": [
+    "Tactical"
+   ],
+   "oyun": 9,
+   "guven": 0.75,
+   "lift": 2.5,
+   "puan": 83.3,
+   "yuksek_puanli": 0
+  },
+  {
+   "eger": [
+    "FPS",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Tactical"
+   ],
+   "oyun": 9,
+   "guven": 0.75,
+   "lift": 2.5,
+   "puan": 80.0,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Building"
+   ],
+   "ise": [
+    "Simulation"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 2.5,
+   "puan": 92.8,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Life Sim"
+   ],
+   "ise": [
+    "Simulation"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 2.5,
+   "puan": 91.1,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Relaxing"
+   ],
+   "ise": [
+    "Simulation"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 2.5,
+   "puan": 92.0,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "First-Person",
+    "Online Co-Op"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.47,
+   "puan": 77.0,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Co-op",
+    "Shooter"
+   ],
+   "ise": [
+    "Tactical"
+   ],
+   "oyun": 8,
+   "guven": 0.73,
+   "lift": 2.42,
+   "puan": 79.7,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "War"
+   ],
+   "ise": [
+    "Tactical"
+   ],
+   "oyun": 8,
+   "guven": 0.73,
+   "lift": 2.42,
+   "puan": 83.1,
+   "yuksek_puanli": 0
+  },
+  {
+   "eger": [
+    "Online Co-Op",
+    "Shooter"
+   ],
+   "ise": [
+    "Tactical"
+   ],
+   "oyun": 8,
+   "guven": 0.73,
+   "lift": 2.42,
+   "puan": 80.7,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Action",
+    "Online Co-Op"
+   ],
+   "ise": [
+    "Tactical"
+   ],
+   "oyun": 10,
+   "guven": 0.71,
+   "lift": 2.38,
+   "puan": 79.9,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Simulation",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Sandbox"
+   ],
+   "oyun": 12,
+   "guven": 0.8,
+   "lift": 2.35,
+   "puan": 91.1,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Character Customization",
+    "Singleplayer"
+   ],
+   "ise": [
+    "RPG"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 2.31,
+   "puan": 88.9,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Co-op",
+    "Shooter"
+   ],
+   "ise": [
+    "Online Co-Op"
+   ],
+   "oyun": 10,
+   "guven": 0.91,
+   "lift": 2.27,
+   "puan": 77.3,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Sandbox"
+   ],
+   "ise": [
+    "Simulation"
+   ],
+   "oyun": 10,
+   "guven": 0.91,
+   "lift": 2.27,
+   "puan": 90.4,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Great Soundtrack",
+    "Third Person"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 2.27,
+   "puan": 91.7,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "FPS"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 12,
+   "guven": 0.8,
+   "lift": 2.22,
+   "puan": 78.5,
+   "yuksek_puanli": 2
+  },
+  {
+   "eger": [
+    "Action",
+    "FPS"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 12,
+   "guven": 0.8,
+   "lift": 2.22,
+   "puan": 78.5,
+   "yuksek_puanli": 2
+  },
+  {
+   "eger": [
+    "Casual"
+   ],
+   "ise": [
+    "Simulation"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.22,
+   "puan": 93.4,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Team-Based"
+   ],
+   "ise": [
+    "Online Co-Op"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.22,
+   "puan": 75.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Third-Person Shooter"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 2.22,
+   "puan": 78.5,
+   "yuksek_puanli": 3
+  },
+  {
+   "eger": [
+    "Action",
+    "Team-Based"
+   ],
+   "ise": [
+    "Online Co-Op"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.22,
+   "puan": 75.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Action",
+    "Third-Person Shooter"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 2.22,
+   "puan": 78.5,
+   "yuksek_puanli": 3
+  },
+  {
+   "eger": [
+    "Co-op",
+    "FPS"
+   ],
+   "ise": [
+    "Online Co-Op"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.22,
+   "puan": 76.0,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Co-op",
+    "First-Person"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 2.22,
+   "puan": 76.0,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Team-Based"
+   ],
+   "ise": [
+    "Online Co-Op"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.22,
+   "puan": 75.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Action",
+    "Online Co-Op"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 11,
+   "guven": 0.79,
+   "lift": 2.18,
+   "puan": 77.8,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Character Customization"
+   ],
+   "ise": [
+    "RPG"
+   ],
+   "oyun": 10,
+   "guven": 0.77,
+   "lift": 2.14,
+   "puan": 88.9,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Action",
+    "Survival"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 10,
+   "guven": 0.77,
+   "lift": 2.14,
+   "puan": 85.3,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "First-Person",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 10,
+   "guven": 0.77,
+   "lift": 2.14,
+   "puan": 78.6,
+   "yuksek_puanli": 2
+  },
+  {
+   "eger": [
+    "Action",
+    "Story Rich"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 11,
+   "guven": 0.92,
+   "lift": 2.08,
+   "puan": 90.4,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Third Person"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 11,
+   "guven": 0.92,
+   "lift": 2.08,
+   "puan": 90.3,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Atmospheric",
+    "Online Co-Op"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 2.08,
+   "puan": 82.4,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Gore",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 10,
+   "guven": 0.91,
+   "lift": 2.07,
+   "puan": 88.9,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Simulation"
+   ],
+   "ise": [
+    "Sandbox"
+   ],
+   "oyun": 14,
+   "guven": 0.7,
+   "lift": 2.06,
+   "puan": 91.7,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Violent"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.02,
+   "puan": 91.2,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Action",
+    "Violent"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.02,
+   "puan": 91.2,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Shooter"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.02,
+   "puan": 89.9,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Horror",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.02,
+   "puan": 88.7,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.02,
+   "puan": 88.7,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Shooter",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 2.02,
+   "puan": 89.9,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Gore",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 8,
+   "guven": 0.73,
+   "lift": 2.02,
+   "puan": 88.8,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Gore",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 12,
+   "guven": 1.0,
+   "lift": 2.0,
+   "puan": 92.4,
+   "yuksek_puanli": 9
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Survival"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 12,
+   "guven": 1.0,
+   "lift": 2.0,
+   "puan": 92.0,
+   "yuksek_puanli": 9
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 11,
+   "guven": 1.0,
+   "lift": 2.0,
+   "puan": 92.3,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Atmospheric",
+    "Survival"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 2.0,
+   "puan": 90.8,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Shooter",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 2.0,
+   "puan": 90.7,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Zombies"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 2.0,
+   "puan": 91.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Remake"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 2.0,
+   "puan": 93.5,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Action",
+    "Remake"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 2.0,
+   "puan": 93.5,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Gore",
+    "Third Person"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 2.0,
+   "puan": 90.5,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Remake",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 2.0,
+   "puan": 93.5,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Third-Person Shooter"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 2.0,
+   "puan": 88.5,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Story Rich",
+    "Third Person"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 2.0,
+   "puan": 92.5,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Indie"
+   ],
+   "ise": [
+    "Simulation"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 2.0,
+   "puan": 92.3,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Action",
+    "PvP"
+   ],
+   "ise": [
+    "Online Co-Op"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 2.0,
+   "puan": 74.0,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Co-op",
+    "First-Person"
+   ],
+   "ise": [
+    "Online Co-Op"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 2.0,
+   "puan": 78.3,
+   "yuksek_puanli": 2
+  },
+  {
+   "eger": [
+    "Gore"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 10,
+   "guven": 0.71,
+   "lift": 1.98,
+   "puan": 89.5,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Survival"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 10,
+   "guven": 0.71,
+   "lift": 1.98,
+   "puan": 85.3,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Action",
+    "Gore"
+   ],
+   "ise": [
+    "Shooter"
+   ],
+   "oyun": 10,
+   "guven": 0.71,
+   "lift": 1.98,
+   "puan": 89.5,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Tactical"
+   ],
+   "ise": [
+    "Online Co-Op"
+   ],
+   "oyun": 11,
+   "guven": 0.79,
+   "lift": 1.96,
+   "puan": 80.5,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Gore"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 12,
+   "guven": 0.86,
+   "lift": 1.95,
+   "puan": 89.5,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Action",
+    "Gore"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 12,
+   "guven": 0.86,
+   "lift": 1.95,
+   "puan": 89.5,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Action",
+    "Online Co-Op"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 13,
+   "guven": 0.93,
+   "lift": 1.93,
+   "puan": 78.5,
+   "yuksek_puanli": 2
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Tactical"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 13,
+   "guven": 0.93,
+   "lift": 1.93,
+   "puan": 81.7,
+   "yuksek_puanli": 2
+  },
+  {
+   "eger": [
+    "Action",
+    "Tactical"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 12,
+   "guven": 0.92,
+   "lift": 1.92,
+   "puan": 81.3,
+   "yuksek_puanli": 2
+  },
+  {
+   "eger": [
+    "Co-op",
+    "Tactical"
+   ],
+   "ise": [
+    "Online Co-Op"
+   ],
+   "oyun": 10,
+   "guven": 0.77,
+   "lift": 1.92,
+   "puan": 80.3,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Online Co-Op",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 10,
+   "guven": 0.91,
+   "lift": 1.89,
+   "puan": 87.5,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Survival Horror"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 1.89,
+   "puan": 89.5,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Action",
+    "Great Soundtrack"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 1.89,
+   "puan": 90.2,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Action",
+    "Horror"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 1.89,
+   "puan": 89.5,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Action",
+    "Open World"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 1.89,
+   "puan": 89.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Action",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 1.89,
+   "puan": 89.5,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Gore"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 1.89,
+   "puan": 91.4,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Story Rich"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 1.89,
+   "puan": 92.2,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Gore",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 10,
+   "guven": 0.83,
+   "lift": 1.89,
+   "puan": 91.4,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "FPS",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Online Co-Op"
+   ],
+   "oyun": 9,
+   "guven": 0.75,
+   "lift": 1.88,
+   "puan": 76.7,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Action",
+    "PvP"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 9,
+   "guven": 0.9,
+   "lift": 1.87,
+   "puan": 75.4,
+   "yuksek_puanli": 2
+  },
+  {
+   "eger": [
+    "Difficult",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 9,
+   "guven": 0.9,
+   "lift": 1.87,
+   "puan": 83.6,
+   "yuksek_puanli": 3
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Online Co-Op"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 17,
+   "guven": 0.89,
+   "lift": 1.86,
+   "puan": 81.5,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Great Soundtrack"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 9,
+   "guven": 0.82,
+   "lift": 1.86,
+   "puan": 89.9,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Horror"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 9,
+   "guven": 0.82,
+   "lift": 1.86,
+   "puan": 91.1,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 9,
+   "guven": 0.82,
+   "lift": 1.86,
+   "puan": 91.1,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 9,
+   "guven": 0.82,
+   "lift": 1.86,
+   "puan": 91.1,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Team-Based"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 1.85,
+   "puan": 74.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Action",
+    "Team-Based"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 1.85,
+   "puan": 74.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Team-Based"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 1.85,
+   "puan": 74.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Survival Horror"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 11,
+   "guven": 0.92,
+   "lift": 1.83,
+   "puan": 92.3,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Tactical"
+   ],
+   "ise": [
+    "Online Co-Op"
+   ],
+   "oyun": 11,
+   "guven": 0.73,
+   "lift": 1.83,
+   "puan": 80.5,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Action",
+    "Great Soundtrack"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 11,
+   "guven": 0.92,
+   "lift": 1.83,
+   "puan": 91.1,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Action",
+    "Horror"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 11,
+   "guven": 0.92,
+   "lift": 1.83,
+   "puan": 92.3,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Action",
+    "Story Rich"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 11,
+   "guven": 0.92,
+   "lift": 1.83,
+   "puan": 92.7,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Action",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 11,
+   "guven": 0.92,
+   "lift": 1.83,
+   "puan": 92.3,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Horror",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 11,
+   "guven": 0.92,
+   "lift": 1.83,
+   "puan": 92.3,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Shooter"
+   ],
+   "ise": [
+    "Online Co-Op"
+   ],
+   "oyun": 11,
+   "guven": 0.73,
+   "lift": 1.83,
+   "puan": 77.8,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Action",
+    "Third Person"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 12,
+   "guven": 0.8,
+   "lift": 1.82,
+   "puan": 90.5,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Third Person"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 12,
+   "guven": 0.8,
+   "lift": 1.82,
+   "puan": 90.5,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Action",
+    "Adventure"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 16,
+   "guven": 0.8,
+   "lift": 1.82,
+   "puan": 90.6,
+   "yuksek_puanli": 10
+  },
+  {
+   "eger": [
+    "Zombies"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 1.82,
+   "puan": 88.4,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "PvP"
+   ],
+   "ise": [
+    "Online Co-Op"
+   ],
+   "oyun": 8,
+   "guven": 0.73,
+   "lift": 1.82,
+   "puan": 74.0,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Action",
+    "Zombies"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 1.82,
+   "puan": 88.4,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "PvP"
+   ],
+   "ise": [
+    "Online Co-Op"
+   ],
+   "oyun": 8,
+   "guven": 0.73,
+   "lift": 1.82,
+   "puan": 74.0,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "War"
+   ],
+   "ise": [
+    "Simulation"
+   ],
+   "oyun": 8,
+   "guven": 0.73,
+   "lift": 1.82,
+   "puan": 85.9,
+   "yuksek_puanli": 0
+  },
+  {
+   "eger": [
+    "Tactical"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 13,
+   "guven": 0.87,
+   "lift": 1.81,
+   "puan": 81.7,
+   "yuksek_puanli": 2
+  },
+  {
+   "eger": [
+    "Zombies"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 9,
+   "guven": 0.9,
+   "lift": 1.8,
+   "puan": 91.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Action",
+    "Zombies"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 9,
+   "guven": 0.9,
+   "lift": 1.8,
+   "puan": 91.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Action",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 18,
+   "guven": 0.78,
+   "lift": 1.78,
+   "puan": 89.8,
+   "yuksek_puanli": 11
+  },
+  {
+   "eger": [
+    "Exploration",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 1.78,
+   "puan": 90.2,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "First-Person",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 1.78,
+   "puan": 93.5,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Horror",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 1.78,
+   "puan": 91.5,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 8,
+   "guven": 0.89,
+   "lift": 1.78,
+   "puan": 91.5,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Online Co-Op"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 17,
+   "guven": 0.85,
+   "lift": 1.77,
+   "puan": 81.5,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Horror"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 10,
+   "guven": 0.77,
+   "lift": 1.75,
+   "puan": 89.5,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Action",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 20,
+   "guven": 0.87,
+   "lift": 1.74,
+   "puan": 91.9,
+   "yuksek_puanli": 14
+  },
+  {
+   "eger": [
+    "Gore"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 12,
+   "guven": 0.86,
+   "lift": 1.71,
+   "puan": 92.4,
+   "yuksek_puanli": 9
+  },
+  {
+   "eger": [
+    "Survival"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 12,
+   "guven": 0.86,
+   "lift": 1.71,
+   "puan": 92.0,
+   "yuksek_puanli": 9
+  },
+  {
+   "eger": [
+    "Action",
+    "Gore"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 12,
+   "guven": 0.86,
+   "lift": 1.71,
+   "puan": 92.4,
+   "yuksek_puanli": 9
+  },
+  {
+   "eger": [
+    "Difficult"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 9,
+   "guven": 0.82,
+   "lift": 1.7,
+   "puan": 83.6,
+   "yuksek_puanli": 3
+  },
+  {
+   "eger": [
+    "PvP"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 9,
+   "guven": 0.82,
+   "lift": 1.7,
+   "puan": 75.4,
+   "yuksek_puanli": 2
+  },
+  {
+   "eger": [
+    "Action",
+    "Difficult"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 9,
+   "guven": 0.82,
+   "lift": 1.7,
+   "puan": 83.6,
+   "yuksek_puanli": 3
+  },
+  {
+   "eger": [
+    "Horror",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 9,
+   "guven": 0.75,
+   "lift": 1.7,
+   "puan": 91.1,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Survival"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 9,
+   "guven": 0.75,
+   "lift": 1.7,
+   "puan": 90.8,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "PvP"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 9,
+   "guven": 0.82,
+   "lift": 1.7,
+   "puan": 75.4,
+   "yuksek_puanli": 2
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Third Person"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 9,
+   "guven": 0.82,
+   "lift": 1.7,
+   "puan": 80.6,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Horror"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 11,
+   "guven": 0.85,
+   "lift": 1.69,
+   "puan": 92.3,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Action",
+    "Survival"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 11,
+   "guven": 0.85,
+   "lift": 1.69,
+   "puan": 92.0,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Story Rich"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 11,
+   "guven": 0.73,
+   "lift": 1.67,
+   "puan": 90.4,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Story Rich"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 11,
+   "guven": 0.73,
+   "lift": 1.67,
+   "puan": 90.4,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Difficult"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 8,
+   "guven": 0.73,
+   "lift": 1.65,
+   "puan": 90.1,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Action",
+    "Difficult"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 8,
+   "guven": 0.73,
+   "lift": 1.65,
+   "puan": 90.1,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Action",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 19,
+   "guven": 0.79,
+   "lift": 1.65,
+   "puan": 81.8,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Gore",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 9,
+   "guven": 0.82,
+   "lift": 1.64,
+   "puan": 91.8,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Third Person"
+   ],
+   "ise": [
+    "Atmospheric"
+   ],
+   "oyun": 12,
+   "guven": 0.71,
+   "lift": 1.6,
+   "puan": 90.5,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "First-Person",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 10,
+   "guven": 0.77,
+   "lift": 1.6,
+   "puan": 79.8,
+   "yuksek_puanli": 3
+  },
+  {
+   "eger": [
+    "Story Rich"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 12,
+   "guven": 0.8,
+   "lift": 1.6,
+   "puan": 93.0,
+   "yuksek_puanli": 9
+  },
+  {
+   "eger": [
+    "Action",
+    "Third Person"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 12,
+   "guven": 0.8,
+   "lift": 1.6,
+   "puan": 90.9,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Story Rich"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 12,
+   "guven": 0.8,
+   "lift": 1.6,
+   "puan": 93.0,
+   "yuksek_puanli": 9
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Third Person"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 12,
+   "guven": 0.8,
+   "lift": 1.6,
+   "puan": 90.9,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Atmospheric",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 16,
+   "guven": 0.8,
+   "lift": 1.6,
+   "puan": 90.6,
+   "yuksek_puanli": 10
+  },
+  {
+   "eger": [
+    "Exploration"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 1.6,
+   "puan": 90.2,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Third-Person Shooter"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 1.6,
+   "puan": 88.5,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Action",
+    "Third-Person Shooter"
+   ],
+   "ise": [
+    "Adventure"
+   ],
+   "oyun": 8,
+   "guven": 0.8,
+   "lift": 1.6,
+   "puan": 88.5,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Shooter"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 18,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 82.5,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "FPS"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 15,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 81.6,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Shooter"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 15,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 81.1,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Gore"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 14,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 90.7,
+   "yuksek_puanli": 9
+  },
+  {
+   "eger": [
+    "Survival Horror"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 12,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 90.8,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "FPS",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 12,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 79.7,
+   "yuksek_puanli": 3
+  },
+  {
+   "eger": [
+    "Gore",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 12,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 92.4,
+   "yuksek_puanli": 9
+  },
+  {
+   "eger": [
+    "Difficult"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 11,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 85.8,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Co-op",
+    "Shooter"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 11,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 77.1,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "First-Person",
+    "Shooter"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 11,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 78.9,
+   "yuksek_puanli": 2
+  },
+  {
+   "eger": [
+    "Gore",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 11,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 89.7,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 11,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 92.3,
+   "yuksek_puanli": 8
+  },
+  {
+   "eger": [
+    "Third-Person Shooter"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 10,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 81.0,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Zombies"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 10,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 90.2,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Atmospheric",
+    "Shooter"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 10,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 88.0,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Difficult",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 10,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 85.0,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Team-Based"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 75.5,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Violent"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 91.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Adventure",
+    "Shooter"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 90.7,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Atmospheric",
+    "Survival"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 90.8,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Co-op",
+    "FPS"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 75.9,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "FPS",
+    "Online Co-Op"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 76.7,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "FPS",
+    "Tactical"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 80.0,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Horror",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 89.7,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Survival"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 86.5,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 89.7,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Team-Based"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 75.5,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Shooter",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 90.7,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Shooter",
+    "Tactical"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 80.0,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Shooter",
+    "Third Person"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 80.5,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Zombies"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 9,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 91.9,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "FPS",
+    "Multiplayer"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 9,
+   "guven": 0.75,
+   "lift": 1.56,
+   "puan": 75.9,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Remake"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 93.5,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Adventure",
+    "First-Person"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 93.5,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "First-Person",
+    "Tactical"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 80.6,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Gore",
+    "Third Person"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 90.5,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Great Soundtrack",
+    "Third Person"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 91.7,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Horror",
+    "Shooter"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 89.4,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Zombies"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 88.8,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Remake",
+    "Singleplayer"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 93.5,
+   "yuksek_puanli": 7
+  },
+  {
+   "eger": [
+    "Shooter",
+    "Survival Horror"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 89.4,
+   "yuksek_puanli": 5
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Third-Person Shooter"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 88.5,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Singleplayer",
+    "Violent"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 92.7,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Story Rich",
+    "Third Person"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 92.5,
+   "yuksek_puanli": 6
+  },
+  {
+   "eger": [
+    "Survival",
+    "Third Person"
+   ],
+   "ise": [
+    "Action"
+   ],
+   "oyun": 8,
+   "guven": 1.0,
+   "lift": 1.56,
+   "puan": 85.4,
+   "yuksek_puanli": 4
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "Shooter"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 11,
+   "guven": 0.73,
+   "lift": 1.53,
+   "puan": 77.1,
+   "yuksek_puanli": 1
+  },
+  {
+   "eger": [
+    "Multiplayer",
+    "War"
+   ],
+   "ise": [
+    "Co-op"
+   ],
+   "oyun": 8,
+   "guven": 0.73,
+   "lift": 1.52,
+   "puan": 83.6,
+   "yuksek_puanli": 0
+  }
+ ],
+ "etiketler": [
+  {
+   "etiket": "Singleplayer",
+   "oyun": 39,
+   "puan_var": 90.8,
+   "puan_yok": 78.0,
+   "p": 0.0374
+  },
+  {
+   "etiket": "Dark",
+   "oyun": 8,
+   "puan_var": 96.1,
+   "puan_yok": 86.5,
+   "p": 0.004
+  },
+  {
+   "etiket": "Adventure",
+   "oyun": 25,
+   "puan_var": 91.5,
+   "puan_yok": 84.5,
+   "p": 0.0227
+  },
+  {
+   "etiket": "Indie",
+   "oyun": 10,
+   "puan_var": 93.2,
+   "puan_yok": 86.7,
+   "p": 0.289
+  },
+  {
+   "etiket": "Remake",
+   "oyun": 8,
+   "puan_var": 93.5,
+   "puan_yok": 87.0,
+   "p": 0.0488
+  },
+  {
+   "etiket": "Great Soundtrack",
+   "oyun": 16,
+   "puan_var": 92.2,
+   "puan_yok": 86.0,
+   "p": 0.1284
+  },
+  {
+   "etiket": "RPG",
+   "oyun": 18,
+   "puan_var": 91.9,
+   "puan_yok": 85.8,
+   "p": 0.1398
+  },
+  {
+   "etiket": "Story Rich",
+   "oyun": 15,
+   "puan_var": 92.2,
+   "puan_yok": 86.2,
+   "p": 0.0622
+  },
+  {
+   "etiket": "Building",
+   "oyun": 8,
+   "puan_var": 92.8,
+   "puan_yok": 87.1,
+   "p": 0.2467
+  },
+  {
+   "etiket": "Replay Value",
+   "oyun": 8,
+   "puan_var": 92.8,
+   "puan_yok": 87.1,
+   "p": 0.2467
+  },
+  {
+   "etiket": "Open World",
+   "oyun": 18,
+   "puan_var": 91.4,
+   "puan_yok": 86.1,
+   "p": 0.3772
+  },
+  {
+   "etiket": "Sandbox",
+   "oyun": 17,
+   "puan_var": 91.5,
+   "puan_yok": 86.2,
+   "p": 0.5512
+  },
+  {
+   "etiket": "Agriculture",
+   "oyun": 9,
+   "puan_var": 92.2,
+   "puan_yok": 87.1,
+   "p": 0.1383
+  },
+  {
+   "etiket": "Farming Sim",
+   "oyun": 9,
+   "puan_var": 92.2,
+   "puan_yok": 87.1,
+   "p": 0.1383
+  },
+  {
+   "etiket": "Violent",
+   "oyun": 9,
+   "puan_var": 91.9,
+   "puan_yok": 87.1,
+   "p": 0.4635
+  },
+  {
+   "etiket": "Relaxing",
+   "oyun": 8,
+   "puan_var": 92.0,
+   "puan_yok": 87.2,
+   "p": 0.2467
+  },
+  {
+   "etiket": "Horror",
+   "oyun": 13,
+   "puan_var": 91.3,
+   "puan_yok": 86.9,
+   "p": 0.1963
+  },
+  {
+   "etiket": "Fantasy",
+   "oyun": 8,
+   "puan_var": 91.2,
+   "puan_yok": 87.4,
+   "p": 0.2467
+  },
+  {
+   "etiket": "Gore",
+   "oyun": 14,
+   "puan_var": 90.7,
+   "puan_yok": 87.0,
+   "p": 0.3451
+  },
+  {
+   "etiket": "Survival Horror",
+   "oyun": 12,
+   "puan_var": 90.8,
+   "puan_yok": 87.1,
+   "p": 0.3209
+  },
+  {
+   "etiket": "Life Sim",
+   "oyun": 8,
+   "puan_var": 91.1,
+   "puan_yok": 87.4,
+   "p": 0.7019
+  },
+  {
+   "etiket": "Female Protagonist",
+   "oyun": 8,
+   "puan_var": 90.6,
+   "puan_yok": 87.5,
+   "p": 0.7019
+  },
+  {
+   "etiket": "Crafting",
+   "oyun": 8,
+   "puan_var": 90.5,
+   "puan_yok": 87.5,
+   "p": 0.7019
+  },
+  {
+   "etiket": "Zombies",
+   "oyun": 10,
+   "puan_var": 90.2,
+   "puan_yok": 87.4,
+   "p": 0.7252
+  },
+  {
+   "etiket": "Exploration",
+   "oyun": 10,
+   "puan_var": 89.9,
+   "puan_yok": 87.5,
+   "p": 0.7252
+  },
+  {
+   "etiket": "Moddable",
+   "oyun": 8,
+   "puan_var": 89.1,
+   "puan_yok": 87.8,
+   "p": 0.7019
+  },
+  {
+   "etiket": "Atmospheric",
+   "oyun": 22,
+   "puan_var": 88.5,
+   "puan_yok": 87.6,
+   "p": 1.0
+  },
+  {
+   "etiket": "Character Customization",
+   "oyun": 13,
+   "puan_var": 88.5,
+   "puan_yok": 87.8,
+   "p": 1.0
+  },
+  {
+   "etiket": "Survival",
+   "oyun": 14,
+   "puan_var": 88.2,
+   "puan_yok": 87.9,
+   "p": 0.3451
+  },
+  {
+   "etiket": "Casual",
+   "oyun": 9,
+   "puan_var": 88.0,
+   "puan_yok": 88.0,
+   "p": 0.4635
+  },
+  {
+   "etiket": "Simulation",
+   "oyun": 20,
+   "puan_var": 87.7,
+   "puan_yok": 88.2,
+   "p": 0.3868
+  },
+  {
+   "etiket": "Third Person",
+   "oyun": 17,
+   "puan_var": 86.6,
+   "puan_yok": 88.7,
+   "p": 0.2321
+  },
+  {
+   "etiket": "Difficult",
+   "oyun": 11,
+   "puan_var": 85.8,
+   "puan_yok": 88.6,
+   "p": 1.0
+  },
+  {
+   "etiket": "Military",
+   "oyun": 9,
+   "puan_var": 84.6,
+   "puan_yok": 88.8,
+   "p": 0.0016
+  },
+  {
+   "etiket": "Action",
+   "oyun": 32,
+   "puan_var": 86.3,
+   "puan_yok": 91.1,
+   "p": 0.7688
+  },
+  {
+   "etiket": "War",
+   "oyun": 12,
+   "puan_var": 84.3,
+   "puan_yok": 89.2,
+   "p": 0.0001
+  },
+  {
+   "etiket": "First-Person",
+   "oyun": 17,
+   "puan_var": 84.3,
+   "puan_yok": 89.9,
+   "p": 0.5512
+  },
+  {
+   "etiket": "Strategy",
+   "oyun": 15,
+   "puan_var": 83.9,
+   "puan_yok": 89.8,
+   "p": 0.0015
+  },
+  {
+   "etiket": "Multiplayer",
+   "oyun": 36,
+   "puan_var": 86.0,
+   "puan_yok": 93.1,
+   "p": 0.0255
+  },
+  {
+   "etiket": "Co-op",
+   "oyun": 24,
+   "puan_var": 83.6,
+   "puan_yok": 92.0,
+   "p": 0.0465
+  },
+  {
+   "etiket": "Online Co-Op",
+   "oyun": 20,
+   "puan_var": 82.9,
+   "puan_yok": 91.4,
+   "p": 0.1482
+  },
+  {
+   "etiket": "Shooter",
+   "oyun": 18,
+   "puan_var": 82.5,
+   "puan_yok": 91.1,
+   "p": 0.1398
+  },
+  {
+   "etiket": "Tactical",
+   "oyun": 15,
+   "puan_var": 82.0,
+   "puan_yok": 90.6,
+   "p": 0.0015
+  },
+  {
+   "etiket": "Sci-fi",
+   "oyun": 8,
+   "puan_var": 80.8,
+   "puan_yok": 89.4,
+   "p": 0.2467
+  },
+  {
+   "etiket": "Third-Person Shooter",
+   "oyun": 10,
+   "puan_var": 81.0,
+   "puan_yok": 89.8,
+   "p": 0.7252
+  },
+  {
+   "etiket": "FPS",
+   "oyun": 15,
+   "puan_var": 81.6,
+   "puan_yok": 90.7,
+   "p": 0.0622
+  },
+  {
+   "etiket": "PvP",
+   "oyun": 11,
+   "puan_var": 76.8,
+   "puan_yok": 91.1,
+   "p": 0.0374
+  },
+  {
+   "etiket": "Team-Based",
+   "oyun": 9,
+   "puan_var": 75.5,
+   "puan_yok": 90.7,
+   "p": 0.0232
+  }
+ ]
+}
